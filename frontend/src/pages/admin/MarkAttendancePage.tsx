@@ -105,10 +105,11 @@ export function MarkAttendancePage() {
   }, [dashboard, filteredSummaries, teamId]);
 
   const selectedTeam = teams.find((t) => t.id === teamId) ?? null;
+  const selectedTeamId = selectedTeam?.id ?? null;
   const selectedSummary = dashboard?.teamSummaries.find((s) => s.teamId === teamId) ?? null;
 
   useEffect(() => {
-    if (!selectedTeam) return;
+    if (!selectedTeamId) return;
     if (selectedSummary?.todayMarkedAt) {
       setFullDayCount(selectedSummary.todayFullDayCount);
       setHalfDayCount(selectedSummary.todayHalfDayCount);
@@ -120,7 +121,7 @@ export function MarkAttendancePage() {
       setAbsentCount(0);
     }
   }, [
-    selectedTeam,
+    selectedTeamId,
     selectedSummary?.todayMarkedAt,
     selectedSummary?.todayFullDayCount,
     selectedSummary?.todayHalfDayCount,
@@ -247,7 +248,7 @@ export function MarkAttendancePage() {
                     type="date"
                     value={date}
                     onChange={(e) => {
-                      setDate(e.target.value);
+                      setDate(e.target.value || dashboard?.serverToday || getLocalTodayIso());
                       setSavedNotice(null);
                     }}
                     aria-label="Attendance date"

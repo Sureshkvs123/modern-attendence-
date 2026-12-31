@@ -1,5 +1,9 @@
-const defaultApiBase =
-  typeof window !== 'undefined' && window.location.hostname
+// In production builds served by Express/Nginx, default to same-origin '/api'
+// so deploying on HTTPS, custom domains, or any port works with zero extra config.
+// In local Vite dev mode, connect to backend port 4000 on localhost or LAN Wi-Fi IP.
+const defaultApiBase = import.meta.env.PROD
+  ? '/api'
+  : typeof window !== 'undefined' && window.location.hostname
     ? `${window.location.protocol}//${window.location.hostname}:4000/api`
     : 'http://localhost:4000/api';
 

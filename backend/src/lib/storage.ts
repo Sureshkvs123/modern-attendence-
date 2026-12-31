@@ -107,10 +107,13 @@ export function getBackupDirectory(): string {
   return path.join(path.dirname(env.databasePath), 'backups');
 }
 
-export function buildPermanentBackupPayload(): PermanentBackupPayload {
+export function buildPermanentBackupPayload(opts?: {
+  includeCredentials?: boolean;
+}): PermanentBackupPayload {
+  const includeCredentials = opts?.includeCredentials ?? false;
   const db = getDb();
   const settings = loadAppSettings();
-  const creds = loadPortalCredentials();
+  const creds = includeCredentials ? loadPortalCredentials() : null;
 
   const departments = db
     .prepare(`SELECT id, name, created_at FROM departments ORDER BY name ASC`)
@@ -146,8 +149,12 @@ export function buildPermanentBackupPayload(): PermanentBackupPayload {
     exportedAt: new Date().toISOString(),
     settings: {
       ...settings,
-      portal_username: creds.username,
-      portal_password_hash: creds.passwordHash,
+      ...(creds
+        ? {
+            portal_username: creds.username,
+            portal_password_hash: creds.passwordHash,
+          }
+        : {}),
     },
     departments,
     teams,
@@ -194,15 +201,24 @@ export function writeDiskBackup(
   const settings = loadAppSettings();
   const todayIso = getServerToday(settings.timezone);
   const now = new Date();
-  const pad = (n: number) => String(n).padStart(2, '0');
-  const timeStamp = `${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
+  const timeParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: settings.timezone,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).formatToParts(now);
+  const hh = timeParts.find((p) => p.type === 'hour')?.value ?? '00';
+  const mm = timeParts.find((p) => p.type === 'minute')?.value ?? '00';
+  const ss = timeParts.find((p) => p.type === 'second')?.value ?? '00';
+  const timeStamp = `${hh}-${mm}-${ss}`;
 
   const fileName =
     kind === 'daily'
       ? `worktrack-daily-${todayIso}.json`
       : `worktrack-${kind}-${todayIso}_${timeStamp}.json`;
 
-  const payload = buildPermanentBackupPayload();
+  const payload = buildPermanentBackupPayload({ includeCredentials: true });
   const serialized = JSON.stringify(payload, null, 2);
   const targetPath = path.join(dir, fileName);
   const tempPath = `${targetPath}.tmp`;

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
@@ -7,6 +8,7 @@ import { env } from './config/env.js';
 import { getDb } from './db/database.js';
 import { verifyJwt } from './lib/authCrypto.js';
 import { registerSseClient } from './lib/liveEvents.js';
+import { getRuntimeJwtSecret } from './lib/queries.js';
 import { syncDailyAutoBackup } from './lib/storage.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { generalApiLimiter } from './middleware/rateLimit.js';
@@ -73,7 +75,7 @@ export function createApp() {
       (authHeader?.startsWith('Bearer ') ? authHeader.slice('Bearer '.length).trim() : '') ||
       (typeof req.query.token === 'string' ? req.query.token.trim() : '');
 
-    const claims = rawToken ? verifyJwt(rawToken, env.jwtSecret) : null;
+    const claims = rawToken ? verifyJwt(rawToken, getRuntimeJwtSecret()) : null;
     if (!claims) {
       res.status(401).json({
         error: { code: 'UNAUTHORIZED', message: 'Authentication token is required.' },
@@ -89,10 +91,20 @@ export function createApp() {
   app.use('/api/head', headRouter);
 
   // In production, if the built frontend bundle exists, serve it cleanly as an SPA
+  // regardless of whether the server was launched from repo root or backend/.
   if (env.isProduction) {
-    const frontendDist = path.resolve(process.cwd(), '../frontend/dist');
-    const indexHtml = path.join(frontendDist, 'index.html');
-    if (fs.existsSync(indexHtml)) {
+    const currentDir = path.dirname(fileURLToPath(import.meta.url));
+    const candidateDirs = [
+      path.resolve(currentDir, '../../frontend/dist'),
+      path.resolve(currentDir, '../../../frontend/dist'),
+      path.resolve(process.cwd(), '../frontend/dist'),
+      path.resolve(process.cwd(), 'frontend/dist'),
+    ];
+    const frontendDist = candidateDirs.find((dir) =>
+      fs.existsSync(path.join(dir, 'index.html'))
+    );
+    if (frontendDist) {
+      const indexHtml = path.join(frontendDist, 'index.html');
       app.use(express.static(frontendDist));
       app.get(/^\/(?!api\/).*/, (_req, res) => {
         res.sendFile(indexHtml);

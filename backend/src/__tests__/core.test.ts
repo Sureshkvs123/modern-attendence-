@@ -592,5 +592,56 @@ describe('Team Head to Admin Portal Sync (End-to-End SQLite)', () => {
     // 11. SSE /api/events rejects unauthenticated connections (401)
     const unauthSse = await fetch(`${baseUrl}/events`);
     assert.equal(unauthSse.status, 401);
+
+    // 12. Security: downloadable Excel (.xlsx) backup MUST NOT embed login credentials or password hashes
+    const { parseExcelBackupBuffer } = await import('../lib/excelBackup.js');
+    const parsedExcel = (await parseExcelBackupBuffer(excelBuf)) as {
+      settings: Record<string, unknown>;
+    };
+    assert.equal(parsedExcel.settings.portal_username, undefined);
+    assert.equal(parsedExcel.settings.portal_password_hash, undefined);
+
+    // 13. Privacy: 0-Present / all-Absent team stays visible in private Admin Dashboard & History,
+    //     but is EXCLUDED from public Daily Share Report so absentees are never exposed!
+    const markAllAbsent = await fetch(`${baseUrl}/admin/attendance`, {
+      method: 'POST',
+      headers: adminHeaders,
+      body: JSON.stringify({
+        teamId: tMani.id,
+        fullDayCount: 0,
+        halfDayCount: 0,
+        absentCount: 5,
+      }),
+    });
+    assert.equal(markAllAbsent.status, 200);
+
+    const publicReport = (await (
+      await fetch(`${baseUrl}/admin/reports/daily`, { headers: adminHeaders })
+    ).json()) as { teams: Array<{ teamName: string; presentToday: number }> };
+    assert.equal(publicReport.teams.length, 1);
+    assert.equal(publicReport.teams[0]?.teamName, 'Vadivelu Electrical');
+
+    // 14. Reversed date range (fromDate > toDate) auto-normalizes cleanly instead of returning empty
+    const revHistory = (await (
+      await fetch(`${baseUrl}/admin/records?fromDate=2099-01-01&toDate=2020-01-01`, {
+        headers: adminHeaders,
+      })
+    ).json()) as { records: unknown[] };
+    assert.equal(revHistory.records.length, 2);
+
+    // 15. Clean 400 error for nonexistent departmentId on team PATCH & nonexistent teamId on head PATCH
+    const badTeamPatch = await fetch(`${baseUrl}/admin/teams/${tMani.id}`, {
+      method: 'PATCH',
+      headers: adminHeaders,
+      body: JSON.stringify({ departmentId: '22222222-2222-4222-8222-222222222222' }),
+    });
+    assert.equal(badTeamPatch.status, 400);
+
+    const badHeadPatch = await fetch(`${baseUrl}/admin/heads/${hMani.id}`, {
+      method: 'PATCH',
+      headers: adminHeaders,
+      body: JSON.stringify({ teamIds: ['22222222-2222-4222-8222-222222222222'] }),
+    });
+    assert.equal(badHeadPatch.status, 400);
   });
 });

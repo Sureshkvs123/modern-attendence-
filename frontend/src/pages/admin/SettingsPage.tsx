@@ -13,9 +13,10 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { apiDownloadBlob, apiFetch } from '../../lib/api';
-import { formatDisplayDate, formatTimestamp } from '../../lib/format';
+import { formatDisplayDate, formatTimestamp, getLocalTodayIso } from '../../lib/format';
 import type { AppSettings, StorageOverview } from '../../types';
 import { AdminLayout } from '../../components/AdminLayout';
 import { ErrorBanner, LoadingState } from '../../components/StatusStates';
@@ -37,6 +38,7 @@ function arrayBufferToBase64(buffer: ArrayBuffer): string {
 }
 
 export function SettingsPage() {
+  const { refreshConfig } = useAuth();
   const { lang, t } = useLanguage();
   const [settings, setSettings] = useState<AppSettings>({
     site_name: 'WorkTrack',
@@ -127,7 +129,7 @@ export function SettingsPage() {
     setSavedBanner(null);
     try {
       const { blob, fileName } = await apiDownloadBlob('/admin/storage/export-excel');
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = getLocalTodayIso();
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -175,9 +177,18 @@ export function SettingsPage() {
     setSavedBanner(null);
     try {
       const isExcel = file.name.toLowerCase().endsWith('.xlsx');
-      const body = isExcel
-        ? { excelBase64: arrayBufferToBase64(await file.arrayBuffer()) }
-        : { backup: JSON.parse(await file.text()) as Record<string, unknown> };
+      let body: Record<string, unknown>;
+      if (isExcel) {
+        body = { excelBase64: arrayBufferToBase64(await file.arrayBuffer()) };
+      } else {
+        try {
+          body = { backup: JSON.parse(await file.text()) as Record<string, unknown> };
+        } catch {
+          throw new Error(
+            'Please upload a valid WorkTrack Excel (.xlsx) or JSON backup file.'
+          );
+        }
+      }
 
       const res = await apiFetch<{ storage: StorageOverview }>('/admin/storage/restore', {
         method: 'POST',
@@ -211,6 +222,7 @@ export function SettingsPage() {
         body: { mode },
       });
       setStorage(res.storage);
+      await refreshConfig();
       setSavedBanner(
         mode === 'heads_only'
           ? t.storageResetHeadsDoneMsg

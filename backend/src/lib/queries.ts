@@ -1,8 +1,44 @@
+import crypto from 'node:crypto';
 import { env } from '../config/env.js';
 import { getDb } from '../db/database.js';
 import { hashPassword } from './authCrypto.js';
 import { normalizeTimezone } from './dates.js';
 import type { TeamAttendanceEntry, TeamMeta } from './metrics.js';
+
+/**
+ * Resolves the active JWT signing secret safely:
+ * - Uses JWT_SECRET from backend/.env when configured (>= 24 chars, non-placeholder).
+ * - Otherwise auto-generates and persists a unique 64-char random hex secret inside SQLite
+ *   app_settings so production deployments never fall back to a public hardcoded secret.
+ */
+export function getRuntimeJwtSecret(): string {
+  if (env.jwtSecret) {
+    return env.jwtSecret;
+  }
+  const db = getDb();
+  const row = db
+    .prepare(`SELECT value_json FROM app_settings WHERE key = 'server_jwt_secret'`)
+    .get() as { value_json: string } | undefined;
+
+  if (row?.value_json) {
+    try {
+      const parsed = JSON.parse(row.value_json);
+      if (typeof parsed === 'string' && parsed.length >= 32) {
+        return parsed;
+      }
+    } catch {
+      // regenerate cleanly below
+    }
+  }
+
+  const generated = crypto.randomBytes(32).toString('hex');
+  db.prepare(
+    `INSERT INTO app_settings (key, value_json, updated_at)
+     VALUES ('server_jwt_secret', ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+     ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json, updated_at = excluded.updated_at`
+  ).run(JSON.stringify(generated));
+  return generated;
+}
 
 export interface PortalCredentials {
   username: string;

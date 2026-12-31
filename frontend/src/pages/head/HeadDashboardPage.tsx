@@ -3,6 +3,7 @@ import { CalendarDays, Check, CheckCircle2, RefreshCw } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useAutoDailyRollover } from '../../hooks/useAutoDailyRollover';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { apiFetch } from '../../lib/api';
 import { formatDisplayDate, formatLongDate } from '../../lib/format';
 import { formatLocalizedMemberCount, formatLocalizedSplit } from '../../lib/i18n';
@@ -31,6 +32,7 @@ export function HeadDashboardPage() {
   const [tickPopup, setTickPopup] = useState<{ title: string; subtitle: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const btnTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const suppressSseUntilRef = useRef(0);
 
   useEffect(() => {
     return () => {
@@ -66,6 +68,12 @@ export function HeadDashboardPage() {
     void loadData();
   }, [loadData]);
 
+  // Real-time bidirectional sync whenever Admin updates teams or attendance
+  useLiveUpdates(() => {
+    if (Date.now() < suppressSseUntilRef.current) return;
+    void loadData();
+  });
+
   // Automatically reset to fresh unmarked attendance when a new day begins
   useAutoDailyRollover(() => {
     setSuccessMsg(null);
@@ -74,10 +82,11 @@ export function HeadDashboardPage() {
   });
 
   const selectedTeam = dashboard?.assignedTeams.find((t) => t.id === activeTeamId) ?? null;
+  const selectedTeamId = selectedTeam?.id ?? null;
   const selectedSummary = dashboard?.summaries.find((s) => s.teamId === activeTeamId) ?? null;
 
   useEffect(() => {
-    if (!selectedTeam) return;
+    if (!selectedTeamId) return;
     if (selectedSummary?.todayMarkedAt) {
       setFullDayCount(selectedSummary.todayFullDayCount);
       setHalfDayCount(selectedSummary.todayHalfDayCount);
@@ -89,7 +98,7 @@ export function HeadDashboardPage() {
       setAbsentCount(0);
     }
   }, [
-    selectedTeam,
+    selectedTeamId,
     selectedSummary?.todayMarkedAt,
     selectedSummary?.todayFullDayCount,
     selectedSummary?.todayHalfDayCount,
@@ -116,6 +125,7 @@ export function HeadDashboardPage() {
     setError(null);
     setSuccessMsg(null);
     try {
+      suppressSseUntilRef.current = Date.now() + 900;
       await apiFetch('/head/attendance', {
         method: 'POST',
         body: {

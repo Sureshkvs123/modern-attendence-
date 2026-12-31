@@ -27,13 +27,13 @@ const authRequired =
     ? parsed.AUTH_REQUIRED.trim().toLowerCase() === 'true'
     : isProduction;
 
-function resolveJwtSecret(): string {
+function resolveConfiguredJwtSecret(): string | null {
   const raw = parsed.JWT_SECRET.trim();
   const isPlaceholder = raw.includes('replace-with-');
   if (raw.length >= 24 && !isPlaceholder) {
     return raw;
   }
-  return 'worktrack-local-dev-jwt-secret-change-in-production-32bytes';
+  return null;
 }
 
 const resolvedDbPath =
@@ -53,7 +53,7 @@ export const env = {
     .filter(Boolean),
   appTimezone: parsed.APP_TIMEZONE,
   databasePath: resolvedDbPath,
-  jwtSecret: resolveJwtSecret(),
+  jwtSecret: resolveConfiguredJwtSecret(),
   jwtExpiresSeconds: Math.round(parsed.JWT_EXPIRES_HOURS * 3600),
   defaultPortalUsername: parsed.DEFAULT_PORTAL_USERNAME,
   defaultPortalPassword: parsed.DEFAULT_PORTAL_PASSWORD,

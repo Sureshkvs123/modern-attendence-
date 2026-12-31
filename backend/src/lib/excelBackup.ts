@@ -5,6 +5,12 @@ import { buildPermanentBackupPayload } from './storage.js';
 const HIDDEN_BACKUP_SHEET = '_WorkTrack_Backup_Data';
 const EXCEL_CELL_CHUNK_SIZE = 28000;
 
+/** Neutralizes leading spreadsheet formula characters (=, +, -, @) on user-entered text cells. */
+function safeExcelText(value: string): string {
+  const trimmed = value ?? '';
+  return /^[=+\-@]/.test(trimmed) ? `'${trimmed}` : trimmed;
+}
+
 function formatReadableTime(iso: string, timeZone: string): string {
   try {
     return new Intl.DateTimeFormat('en-IN', {
@@ -68,7 +74,8 @@ function styleDataRow(row: ExcelJS.Row, rowIndex: number): void {
  * Plus a hidden lossless snapshot sheet so this exact .xlsx file can also be restored cleanly.
  */
 export async function buildExcelBackupBuffer(): Promise<Buffer> {
-  const payload = buildPermanentBackupPayload();
+  // Never embed login credentials or password hashes inside downloadable Excel files
+  const payload = buildPermanentBackupPayload({ includeCredentials: false });
   const tz = payload.settings.timezone || 'Asia/Kolkata';
 
   const deptById = new Map(payload.departments.map((d) => [d.id, d.name]));
@@ -128,8 +135,8 @@ export async function buildExcelBackupBuffer(): Promise<Buffer> {
     const row = attSheet.addRow({
       date: rec.attendance_date,
       time: formatReadableTime(rec.updated_at || rec.marked_at, tz),
-      team: team?.name ?? 'Team',
-      group: groupName,
+      team: safeExcelText(team?.name ?? 'Team'),
+      group: safeExcelText(groupName),
       fullDay,
       halfDay,
       present: rec.workers_present,
@@ -174,8 +181,8 @@ export async function buildExcelBackupBuffer(): Promise<Buffer> {
 
   payload.teams.forEach((tm, idx) => {
     const row = teamsSheet.addRow({
-      team: tm.name,
-      group: deptById.get(tm.department_id) ?? '',
+      team: safeExcelText(tm.name),
+      group: safeExcelText(deptById.get(tm.department_id) ?? ''),
       size: tm.total_strength,
       status: tm.is_active === 1 ? 'Active' : 'Inactive',
       created: formatReadableTime(tm.created_at, tz),
@@ -205,8 +212,8 @@ export async function buildExcelBackupBuffer(): Promise<Buffer> {
 
   payload.teamHeads.forEach((h, idx) => {
     const row = headsSheet.addRow({
-      name: h.full_name,
-      teams: (teamsByHeadId.get(h.id) ?? []).join(', '),
+      name: safeExcelText(h.full_name),
+      teams: safeExcelText((teamsByHeadId.get(h.id) ?? []).join(', ')),
       created: formatReadableTime(h.created_at, tz),
     });
     styleDataRow(row, idx);

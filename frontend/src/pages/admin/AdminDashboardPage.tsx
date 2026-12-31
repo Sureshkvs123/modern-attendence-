@@ -544,7 +544,7 @@ export function AdminDashboardPage() {
                         id="dash-pick-date"
                         type="date"
                         value={date}
-                        onChange={(e) => setDate(e.target.value)}
+                        onChange={(e) => setDate(e.target.value || data.serverToday)}
                         className="wt-input flex-1"
                       />
                       <button

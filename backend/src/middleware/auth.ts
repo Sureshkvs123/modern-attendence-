@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from 'express';
-import { env } from '../config/env.js';
 import { getDb } from '../db/database.js';
 import { verifyJwt } from '../lib/authCrypto.js';
 import { AppError } from '../lib/errors.js';
+import { getRuntimeJwtSecret } from '../lib/queries.js';
 
 export type UserRole = 'admin' | 'team_head';
 
@@ -32,7 +32,7 @@ export function requireAuth(req: Request, _res: Response, next: NextFunction): v
     }
 
     const token = authHeader.slice('Bearer '.length).trim();
-    const claims = verifyJwt(token, env.jwtSecret);
+    const claims = verifyJwt(token, getRuntimeJwtSecret());
     if (!claims) {
       throw new AppError(401, 'INVALID_TOKEN', 'Your session is invalid or expired. Please sign in again.');
     }

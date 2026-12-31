@@ -239,14 +239,17 @@ headRouter.get('/history', (req, res, next) => {
       typeof req.query.teamId === 'string' && req.query.teamId
         ? uuidSchema.parse(req.query.teamId)
         : undefined;
-    const fromDate =
+    let fromDate =
       typeof req.query.fromDate === 'string' && req.query.fromDate
         ? isoDateSchema.parse(req.query.fromDate)
         : undefined;
-    const toDate =
+    let toDate =
       typeof req.query.toDate === 'string' && req.query.toDate
         ? isoDateSchema.parse(req.query.toDate)
         : undefined;
+    if (fromDate && toDate && fromDate > toDate) {
+      [fromDate, toDate] = [toDate, fromDate];
+    }
 
     const scopedIds = resolveScopedTeamIds(user.assignedTeamIds, requestedTeamId);
     if (scopedIds.length === 0) {

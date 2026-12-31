@@ -378,14 +378,17 @@ adminRouter.get('/records', (req, res, next) => {
       typeof req.query.date === 'string' && req.query.date
         ? isoDateSchema.parse(req.query.date)
         : undefined;
-    const fromDate =
+    let fromDate =
       typeof req.query.fromDate === 'string' && req.query.fromDate
         ? isoDateSchema.parse(req.query.fromDate)
         : specificDate;
-    const toDate =
+    let toDate =
       typeof req.query.toDate === 'string' && req.query.toDate
         ? isoDateSchema.parse(req.query.toDate)
         : specificDate;
+    if (fromDate && toDate && fromDate > toDate) {
+      [fromDate, toDate] = [toDate, fromDate];
+    }
     const departmentId =
       typeof req.query.departmentId === 'string' && req.query.departmentId
         ? uuidSchema.parse(req.query.departmentId)
@@ -467,6 +470,7 @@ adminRouter.delete('/records/:id', (req, res, next) => {
             workers_present: existing.workers_present,
             full_day_count: existing.full_day_count,
             half_day_count: existing.half_day_count,
+            absent_count: existing.absent_count,
             day_value: existing.day_value,
             note: existing.note,
             marked_by: existing.marked_by,
@@ -582,6 +586,7 @@ adminRouter.patch('/sessions/duration', (req, res, next) => {
       markedByName: req.user!.fullName,
       timestamp: nowIso,
     });
+    syncDailyAutoBackup();
 
     res.json({
       id: existing.id,
@@ -896,6 +901,14 @@ adminRouter.patch('/teams/:id', (req, res, next) => {
     if (!current) throw new AppError(404, 'NOT_FOUND', 'Team not found.');
 
     const nextDeptId = body.departmentId ?? current.department_id;
+    if (body.departmentId && body.departmentId !== current.department_id) {
+      const deptExists = db
+        .prepare(`SELECT id FROM departments WHERE id = ?`)
+        .get(body.departmentId) as { id: string } | undefined;
+      if (!deptExists) {
+        throw new AppError(400, 'INVALID_DEPARTMENT', 'Selected group does not exist.');
+      }
+    }
     const nextName = body.name ?? current.name;
     const nextStrength = body.totalStrength ?? current.total_strength;
     const nextActive = body.isActive !== undefined ? (body.isActive ? 1 : 0) : current.is_active;
@@ -1122,6 +1135,7 @@ adminRouter.post('/heads', (req, res, next) => {
       },
     });
 
+    broadcastLiveEvent({ type: 'team_changed', timestamp: new Date().toISOString() });
     syncDailyAutoBackup();
 
     res.status(201).json({
@@ -1159,6 +1173,12 @@ adminRouter.patch('/heads/:id', (req, res, next) => {
 
       if (body.teamIds) {
         const uniqueTeamIds = [...new Set(body.teamIds)];
+        const foundTeams = db
+          .prepare(`SELECT id FROM teams WHERE id IN (${uniqueTeamIds.map(() => '?').join(', ')})`)
+          .all(...uniqueTeamIds) as Array<{ id: string }>;
+        if (foundTeams.length !== uniqueTeamIds.length) {
+          throw new AppError(400, 'INVALID_TEAM_ID', 'One or more selected teams do not exist.');
+        }
         db.prepare(`DELETE FROM team_heads WHERE user_id = ?`).run(id);
         const ins = db.prepare(
           `INSERT INTO team_heads (id, user_id, team_id) VALUES (?, ?, ?)`
@@ -1190,6 +1210,7 @@ adminRouter.patch('/heads/:id', (req, res, next) => {
       metadata: { fullName: body.fullName ?? head.full_name, teamIds: body.teamIds },
     });
 
+    broadcastLiveEvent({ type: 'team_changed', timestamp: new Date().toISOString() });
     syncDailyAutoBackup();
 
     res.json({ updated: true, id, undoActionId, undoSummary });
@@ -1282,8 +1303,8 @@ adminRouter.get('/reports/daily', (req, res, next) => {
     const entries = fetchTeamAttendanceEntries({ toDate: date });
     const summaries = computeTeamSummaries(activeTeams, entries, date);
 
-    // Show ONLY teams that marked attendance on the selected date
-    const markedSummaries = summaries.filter((s) => Boolean(s.todayMarkedAt));
+    // Show ONLY teams with members present on the public Share Report (never expose 0-present/all-absent teams)
+    const markedSummaries = summaries.filter((s) => Boolean(s.todayMarkedAt) && s.presentToday > 0);
 
     const totalPresent = markedSummaries.reduce((sum, s) => sum + s.presentToday, 0);
     const totalFullDay = markedSummaries.reduce((sum, s) => sum + s.todayFullDayCount, 0);

@@ -7,6 +7,7 @@ import { getServerToday } from '../lib/dates.js';
 import { AppError } from '../lib/errors.js';
 import {
   fetchTeamsWithDepartments,
+  getRuntimeJwtSecret,
   loadAppSettings,
   loadPortalCredentials,
 } from '../lib/queries.js';
@@ -51,7 +52,7 @@ function buildUserSessionResponse(userRow: UserSessionRow) {
 
   const accessToken = signJwt(
     { sub: userRow.id, role: userRow.role },
-    env.jwtSecret,
+    getRuntimeJwtSecret(),
     env.jwtExpiresSeconds
   );
 

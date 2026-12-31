@@ -39,6 +39,17 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
   }, [refreshConfig]);
 
   useEffect(() => {
+    const paramRole = searchParams.get('role');
+    const paramHeadId = searchParams.get('headId');
+    if (paramRole === 'team_head' || paramRole === 'admin') {
+      setRole(paramRole);
+    }
+    if (paramHeadId) {
+      setSelectedHeadId(paramHeadId);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
     if (role === 'team_head' && availableHeads.length > 0) {
       const stillValid = availableHeads.some((h) => h.id === selectedHeadId);
       if (!stillValid) {

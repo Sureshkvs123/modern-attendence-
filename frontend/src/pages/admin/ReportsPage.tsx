@@ -42,23 +42,40 @@ export function ReportsPage() {
   const [shareStatus, setShareStatus] = useState<string | null>(null);
 
   const [previewScale, setPreviewScale] = useState(1);
+  const [cardHeight, setCardHeight] = useState(360);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const scaleWrapperRef = useRef<HTMLDivElement | null>(null);
   const stageContainerRef = useRef<HTMLDivElement | null>(null);
 
   // Automatically scale the 600px PNG preview card down smoothly on narrow phones
-  // while keeping the exported PNG at crisp full 1200px @ 2x HD!
+  // and measure real card height so there is zero clipping or excess whitespace!
   useEffect(() => {
-    const updateScale = () => {
-      if (!stageContainerRef.current) return;
-      const available = stageContainerRef.current.clientWidth - 24;
-      setPreviewScale(available < 600 ? Math.max(0.52, available / 600) : 1);
+    const updateMetrics = () => {
+      if (stageContainerRef.current) {
+        const available = stageContainerRef.current.clientWidth - 24;
+        setPreviewScale(available < 600 ? Math.max(0.48, available / 600) : 1);
+      }
+      if (cardRef.current) {
+        setCardHeight(cardRef.current.offsetHeight || 360);
+      }
     };
-    updateScale();
-    window.addEventListener('resize', updateScale);
-    return () => window.removeEventListener('resize', updateScale);
-  }, [report]);
+    updateMetrics();
+    window.addEventListener('resize', updateMetrics);
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined' && cardRef.current) {
+      ro = new ResizeObserver(updateMetrics);
+      ro.observe(cardRef.current);
+      if (stageContainerRef.current) ro.observe(stageContainerRef.current);
+    }
+
+    return () => {
+      window.removeEventListener('resize', updateMetrics);
+      ro?.disconnect();
+    };
+  }, [report, lang]);
 
   const fileName = `worktrack-attendance-${date}-${lang}.png`;
   const nativeFileShareSupported = canSharePngFile(fileName);
@@ -118,9 +135,11 @@ export function ReportsPage() {
       throw new Error('Report card preview is not ready yet.');
     }
 
-    // Temporarily reset 3D preview tilt while capturing so the PNG is flat & razor-sharp
-    const prevTransform = stageRef.current?.style.transform ?? '';
+    // Temporarily reset 3D preview tilt AND mobile scale wrapper while capturing so the PNG is flat & full 1200px HD
+    const prevStageTransform = stageRef.current?.style.transform ?? '';
+    const prevScaleTransform = scaleWrapperRef.current?.style.transform ?? '';
     if (stageRef.current) stageRef.current.style.transform = 'none';
+    if (scaleWrapperRef.current) scaleWrapperRef.current.style.transform = 'none';
 
     const options = {
       pixelRatio: 2,
@@ -135,7 +154,8 @@ export function ReportsPage() {
         return await toPng(cardRef.current, { ...options, skipFonts: true });
       }
     } finally {
-      if (stageRef.current) stageRef.current.style.transform = prevTransform;
+      if (stageRef.current) stageRef.current.style.transform = prevStageTransform;
+      if (scaleWrapperRef.current) scaleWrapperRef.current.style.transform = prevScaleTransform;
     }
   };
 
@@ -223,7 +243,7 @@ export function ReportsPage() {
                   id="report-date"
                   type="date"
                   value={date}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(e) => setDate(e.target.value || getLocalTodayIso())}
                   className="wt-input pl-9"
                 />
               </div>
@@ -353,14 +373,21 @@ export function ReportsPage() {
                   )}
                 </div>
 
-                <div className="flex justify-center py-2">
+                <div
+                  className="flex justify-center overflow-hidden py-2"
+                  style={
+                    previewScale < 1
+                      ? { height: `${Math.ceil(cardHeight * previewScale) + 20}px` }
+                      : undefined
+                  }
+                >
                   <div
+                    ref={scaleWrapperRef}
                     style={
                       previewScale < 1
                         ? {
                             transform: `scale(${previewScale})`,
                             transformOrigin: 'top center',
-                            marginBottom: `${Math.round((previewScale - 1) * 420)}px`,
                           }
                         : undefined
                     }

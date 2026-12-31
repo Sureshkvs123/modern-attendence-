@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useAuth } from '../contexts/AuthContext';
 import { getAccessToken, getApiBaseUrl } from '../lib/api';
 
 export interface LiveEventPayload {
@@ -16,15 +17,17 @@ export interface LiveEventPayload {
 
 /**
  * Subscribes to WorkTrack's authenticated live Server-Sent Events stream (/api/events).
- * Debounces bursts cleanly so rapid updates never trigger redundant fetches.
+ * Automatically reconnects whenever the active authenticated user changes and debounces bursts cleanly.
  */
 export function useLiveUpdates(onEvent: (evt: LiveEventPayload) => void): void {
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
   const handlerRef = useRef(onEvent);
   handlerRef.current = onEvent;
 
   useEffect(() => {
     const token = getAccessToken();
-    if (!token) return;
+    if (!token || !userId) return;
 
     const url = `${getApiBaseUrl()}/events?token=${encodeURIComponent(token)}`;
     let es: EventSource | null = null;
@@ -53,5 +56,5 @@ export function useLiveUpdates(onEvent: (evt: LiveEventPayload) => void): void {
       if (debounceTimer) clearTimeout(debounceTimer);
       es?.close();
     };
-  }, []);
+  }, [userId]);
 }

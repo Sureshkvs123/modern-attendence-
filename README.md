@@ -16,7 +16,7 @@
 [![Express](https://img.shields.io/badge/Express-4-141417?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![SQLite](https://img.shields.io/badge/SQLite-WAL_Permanent-0273A8?style=for-the-badge&logo=sqlite&logoColor=white)](https://nodejs.org/api/sqlite.html)
 
-[Features](#-key-features) • [Architecture](#-system-architecture) • [Tech Stack](#-tech-stack) • [Quick Start](#-quick-start) • [API Reference](#-api-overview) • [Deployment](#-production--client-handoff)
+[Features](#key-features) • [Architecture](#system-architecture) • [Tech Stack](#tech-stack) • [Quick Start](#quick-start) • [API Reference](#api-overview) • [Deployment](#production--client-handoff)
 
 </div>
 

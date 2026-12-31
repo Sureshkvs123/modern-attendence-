@@ -52,7 +52,7 @@ export function SettingsPage() {
     null
   );
   const [restoringKey, setRestoringKey] = useState<string | null>(null);
-  const [portalUsername, setPortalUsername] = useState('admin');
+  const [portalUsername, setPortalUsername] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [savingCredentials, setSavingCredentials] = useState(false);

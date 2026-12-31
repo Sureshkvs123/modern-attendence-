@@ -122,10 +122,8 @@ Copy `backend/.env.example` to `backend/.env` when customizing or deploying to p
 | `CORS_ORIGIN` | `http://localhost:5173` | Allowed frontend origin(s), comma-separated |
 | `APP_TIMEZONE` | `Asia/Kolkata` | Server timezone for attendance dates & timestamps |
 | `DATABASE_PATH` | `./data/worktrack.db` | Persistent SQLite database path |
-| `AUTH_REQUIRED` | `false` *(dev)* / `true` *(prod)* | `false` opens automatically locally; `true` enables common Username + Password login |
-| `DEFAULT_PORTAL_USERNAME` | `admin` | Initial common login username (editable anytime in **Settings**) |
-| `DEFAULT_PORTAL_PASSWORD` | `work123` | Initial common login password (editable anytime in **Settings**) |
-| `JWT_SECRET` | *(dev fallback)* | Strong 32+ char secret for production JWT signing |
+| `AUTH_REQUIRED` | `false` *(dev)* / `true` *(prod)* | `false` opens directly locally; `true` enables private portal login |
+| `JWT_SECRET` | *(set in `.env`)* | Strong 32+ char secret for production JWT signing |
 
 ---
 
@@ -203,7 +201,7 @@ npm run build
 ## Production & Client Handoff
 
 1. **Zero Test Data Leaks:** `.gitignore` automatically excludes `backend/data/*.db` and `backend/data/backups/`, so every new deployment starts cleanly.
-2. **Production Lock (No Email Needed):** Set `NODE_ENV=production` (or `AUTH_REQUIRED=true`) with a strong `JWT_SECRET`. Admin and Team Heads sign in using the simple common Username + Password (`admin` / `work123`, editable anytime under **Settings → Portal Login**).
+2. **Production Access Protection:** Set `NODE_ENV=production` (or `AUTH_REQUIRED=true`) with a strong `JWT_SECRET`, and configure your private login credentials via `backend/.env` or inside **Settings**.
 3. **1-Click Post-Demo Cleanup:** Under **Settings → Permanent Data Storage**, choose:
    - **Clear Team Heads Only** — rebuild Team Heads from scratch while keeping all Teams and Attendance 100% intact.
    - **Reset Teams & Heads (Keep Backup)** — saves a permanent backup first, then resets cleanly.

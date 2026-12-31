@@ -231,7 +231,7 @@ export function MarkAttendancePage() {
           <div className="wt-card p-8 text-center">
             <EmptyState title={t.noTeamsFound} description={t.noTeamsDesc} />
             <Link to="/admin/teams" className="wt-btn-primary mt-5 inline-flex">
-              <Users className="h-5 w-5 text-[#DCD3FD]" />
+              <Users className="h-5 w-5 text-[#7DD3FC]" />
               {t.addFirstTeam}
             </Link>
           </div>
@@ -241,7 +241,7 @@ export function MarkAttendancePage() {
             <div className="wt-card flex flex-wrap items-center justify-between gap-4 p-4 sm:px-6">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative">
-                  <CalendarDays className="pointer-events-none absolute left-3.5 top-3.5 h-5 w-5 text-[#4F39B3]" />
+                  <CalendarDays className="pointer-events-none absolute left-3.5 top-3.5 h-5 w-5 text-[#0273A8]" />
                   <input
                     id="mark-date"
                     type="date"
@@ -272,8 +272,8 @@ export function MarkAttendancePage() {
                     onClick={() => setDepartmentId('')}
                     className={`min-h-[40px] rounded-full px-4 py-1.5 text-sm font-bold transition-all ${
                       departmentId === ''
-                        ? 'bg-[#141417] text-white'
-                        : 'bg-[#F2F3F7] text-[#3F3F49] hover:bg-[#E8E1FE]'
+                        ? 'bg-[#0B192C] text-white shadow-sm'
+                        : 'bg-[#EEF4FA] text-[#475569] hover:bg-[#E6F4FC] hover:text-[#025B87]'
                     }`}
                   >
                     {t.allGroups}
@@ -285,8 +285,8 @@ export function MarkAttendancePage() {
                       onClick={() => setDepartmentId(d.id)}
                       className={`min-h-[40px] rounded-full px-4 py-1.5 text-sm font-bold transition-all ${
                         departmentId === d.id
-                          ? 'bg-[#141417] text-white'
-                          : 'bg-[#F2F3F7] text-[#3F3F49] hover:bg-[#E8E1FE]'
+                          ? 'bg-[#0B192C] text-white shadow-sm'
+                          : 'bg-[#EEF4FA] text-[#475569] hover:bg-[#E6F4FC] hover:text-[#025B87]'
                       }`}
                     >
                       {d.name}
@@ -304,7 +304,7 @@ export function MarkAttendancePage() {
                     <span className="text-xs font-extrabold uppercase tracking-wider text-[#0273A8]">
                       {t.step1}
                     </span>
-                    <h2 className="text-lg font-extrabold text-[#141417]">{t.selectTeam}</h2>
+                    <h2 className="text-lg font-extrabold text-[#0B192C]">{t.selectTeam}</h2>
                   </div>
                   <span className="wt-pill-lavender tabular-nums">
                     {filteredSummaries.length}{' '}
@@ -327,15 +327,15 @@ export function MarkAttendancePage() {
                           style={{ animationDelay: `${Math.min(idx * 45, 270)}ms` }}
                           className={`wt-stagger-item flex w-full items-center justify-between gap-3 rounded-[20px] p-4 text-left transition-all duration-150 active:scale-[0.985] ${
                             selected
-                              ? 'border-2 border-[#654CD6] bg-[#ECE6FF] shadow-sm'
-                              : 'border-2 border-[#E4E4EE] bg-[#FAFAFC] hover:-translate-y-0.5 hover:border-[#C5B6FA] hover:bg-white'
+                              ? 'border-2 border-[#0273A8] bg-[#EAF5FC] shadow-sm'
+                              : 'border-2 border-[#DCE7F3] bg-[#F8FBFE] hover:-translate-y-0.5 hover:border-[#8CC9EE] hover:bg-white'
                           }`}
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-base font-extrabold text-[#141417]">
+                            <p className="truncate text-base font-extrabold text-[#0B192C]">
                               {team.teamName}
                             </p>
-                            <p className="text-xs font-semibold text-[#4A4A55]">
+                            <p className="text-xs font-semibold text-[#52657A]">
                               {isMarked
                                 ? formatLocalizedSplit(
                                     team.todayFullDayCount,
@@ -349,7 +349,7 @@ export function MarkAttendancePage() {
                             className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold tabular-nums ${
                               isMarked
                                 ? 'bg-emerald-700 text-white'
-                                : 'bg-white text-[#4A4A55] ring-1 ring-black/15'
+                                : 'bg-white text-[#475569] ring-1 ring-[#CBD7E6]'
                             }`}
                           >
                             {isMarked
@@ -367,15 +367,15 @@ export function MarkAttendancePage() {
               <div className="lg:col-span-8">
                 {selectedTeam ? (
                   <form onSubmit={handleSubmit} className="wt-card overflow-hidden">
-                    <div className="wt-hero-card flex flex-wrap items-center justify-between gap-3 px-6 py-5">
+                    <div className="wt-hero-card flex flex-wrap items-center justify-between gap-3 border-b border-[#CBE3F4] px-6 py-5">
                       <div className="relative z-10">
-                        <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#2B1D6B]">
+                        <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#025B87] ring-1 ring-[#CBE3F4]">
                           {selectedTeam.departmentName}
                         </span>
-                        <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#141417]">
+                        <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B192C]">
                           {selectedTeam.name}
                         </h2>
-                        <p className="text-sm font-semibold text-[#3B2E6B]">
+                        <p className="text-sm font-semibold text-[#475569]">
                           {formatLongDate(date, lang)}
                         </p>
                       </div>
@@ -385,7 +385,7 @@ export function MarkAttendancePage() {
                           type="button"
                           disabled={clearing}
                           onClick={() => void handleClearTodayEntry()}
-                          className="relative z-10 inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold text-red-700 shadow-sm transition-all hover:bg-red-50 active:scale-95 disabled:opacity-50"
+                          className="relative z-10 inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-white/95 px-4 py-2 text-xs font-extrabold text-red-700 shadow-sm ring-1 ring-red-200 transition-all hover:bg-red-50 active:scale-95 disabled:opacity-50"
                         >
                           <Trash2 className="h-4 w-4" />
                           {clearing ? t.deletingBtn : t.deleteEntry}
@@ -393,9 +393,9 @@ export function MarkAttendancePage() {
                       )}
                     </div>
 
-                    <div className="h-2 w-full bg-[#ECE6FF]">
+                    <div className="h-2 w-full bg-[#E2EFF8]">
                       <div
-                        className="wt-progress-fill h-full bg-gradient-to-r from-[#654CD6] to-emerald-500"
+                        className="wt-progress-fill h-full bg-gradient-to-r from-[#0273A8] via-[#0EA5E9] to-[#F58220]"
                         style={{
                           width: `${Math.min(
                             100,

@@ -42,10 +42,10 @@ export function Logo3DShowcase({
         isLg ? 'h-[260px] w-[260px]' : 'h-[220px] w-[230px]'
       } ${className}`}
     >
-      {/* Soft dual-tone Blue + Orange aura behind the 3D object */}
+      {/* Soft dual-tone Ocean Blue + Warm Orange aura behind the 3D object */}
       <div
         aria-hidden="true"
-        className="wt-liquid-blob pointer-events-none absolute inset-5 bg-gradient-to-tr from-[#0273A8]/35 via-[#DCD3FD]/45 to-[#F58220]/35 blur-2xl"
+        className="wt-liquid-blob pointer-events-none absolute inset-5 bg-gradient-to-tr from-[#0273A8]/35 via-[#38BDF8]/30 to-[#F58220]/35 blur-2xl"
       />
 
       {/* Interactive Tilt Wrapper */}
@@ -92,7 +92,7 @@ export function Logo3DShowcase({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-[34px] bg-gradient-to-br from-[#0273A8] via-[#4A68B8] to-[#F58220]"
+            className="absolute inset-0 rounded-[34px] bg-gradient-to-br from-[#0273A8] via-[#0284C7] to-[#F58220]"
             style={{ transform: 'translateZ(-8px)' }}
           />
           <div
@@ -133,7 +133,7 @@ export function Logo3DShowcase({
       {/* Breathing 3D Ground Shadow synced with float */}
       <div
         aria-hidden="true"
-        className="wt-shadow-breathe pointer-events-none absolute bottom-1 h-4 w-28 rounded-full bg-[#141417]/20 blur-md"
+        className="wt-shadow-breathe pointer-events-none absolute bottom-1 h-4 w-28 rounded-full bg-[#0B192C]/22 blur-md"
       />
     </div>
   );

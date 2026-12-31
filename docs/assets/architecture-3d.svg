@@ -1,41 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" width="1120" height="330" role="img" aria-label="WorkTrack 3D Animated Architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 338" width="1120" height="338" role="img" aria-label="WorkTrack 3D Animated Architecture">
   <defs>
     <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#061224"/>
-      <stop offset="50%" stop-color="#0B2240"/>
-      <stop offset="100%" stop-color="#07172E"/>
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#F5FAFE"/>
+      <stop offset="100%" stop-color="#EEF5FC"/>
     </linearGradient>
-    <linearGradient id="cardGradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E335A"/>
-      <stop offset="100%" stop-color="#09213C"/>
-    </linearGradient>
-    <linearGradient id="cardGradCore" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#143E6B"/>
-      <stop offset="100%" stop-color="#0C2747"/>
-    </linearGradient>
-    <linearGradient id="cardGradVault" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E3A5F"/>
-      <stop offset="100%" stop-color="#0A1D36"/>
+    <linearGradient id="topTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B192C"/>
+      <stop offset="45%" stop-color="#0273A8"/>
+      <stop offset="100%" stop-color="#F58220"/>
     </linearGradient>
     <linearGradient id="flowBlue" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#818CF8"/>
+      <stop offset="0%" stop-color="#0273A8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
     </linearGradient>
     <linearGradient id="flowOrange" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F58220"/>
-      <stop offset="100%" stop-color="#34D399"/>
+      <stop offset="0%" stop-color="#0273A8"/>
+      <stop offset="100%" stop-color="#F58220"/>
     </linearGradient>
     <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#010712" flood-opacity="0.55"/>
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0B192C" flood-opacity="0.12"/>
     </filter>
     <filter id="packetGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <style>
+    <clipPath id="archClip">
+      <rect x="1.5" y="1.5" width="1117" height="335" rx="23"/>
+    </clipPath>
+    <style><![CDATA[
       .card-1 { animation: cardBob 5s ease-in-out infinite; }
       .card-2 { animation: cardBob 5s ease-in-out 0.6s infinite; }
       .card-3 { animation: cardBob 5s ease-in-out 1.2s infinite; }
@@ -58,84 +54,90 @@
         0%, 100% { opacity: 1; }
         50% { opacity: 0.35; }
       }
-    </style>
+    ]]></style>
   </defs>
 
-  <rect x="0" y="0" width="1120" height="330" rx="24" fill="url(#archBg)" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+  <g clip-path="url(#archClip)">
+    <rect x="0" y="0" width="1120" height="338" fill="url(#archBg)"/>
+    <rect x="0" y="0" width="1120" height="4" fill="url(#topTrim)"/>
 
-  <!-- Subtle Header Title -->
-  <text x="36" y="38" fill="#7DD3FC" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="800" letter-spacing="1.6">3D REAL-TIME DATA FLOW ARCHITECTURE</text>
-  <circle cx="1078" cy="33" r="5" fill="#34D399" class="pulse-led"/>
-  <text x="1064" y="37" text-anchor="end" fill="#A7F3D0" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" font-weight="700">LIVE SSE SYNC</text>
+    <!-- Clean Executive Header -->
+    <text x="36" y="40" fill="#025B87" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" font-weight="800" letter-spacing="1.5">3D REAL-TIME DATA FLOW ARCHITECTURE</text>
+    <rect x="944" y="21" width="144" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <circle cx="962" cy="34" r="4.5" fill="#059669" class="pulse-led"/>
+    <text x="974" y="38" fill="#065F46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="800">LIVE SSE SYNC</text>
 
-  <!-- Animated Connecting Streams Between 3D Layers -->
-  <path d="M 326 146 C 362 146, 384 146, 420 146" fill="none" stroke="url(#flowBlue)" stroke-width="3" class="wire-flow"/>
-  <path d="M 420 196 C 384 196, 362 196, 326 196" fill="none" stroke="#34D399" stroke-width="2.5" class="wire-flow-rev" opacity="0.85"/>
-  <path d="M 716 146 C 752 146, 762 146, 798 146" fill="none" stroke="url(#flowOrange)" stroke-width="3" class="wire-flow"/>
-  <path d="M 798 196 C 762 196, 752 196, 716 196" fill="none" stroke="#38BDF8" stroke-width="2.5" class="wire-flow-rev" opacity="0.85"/>
+    <!-- Animated Connecting Streams Between 3D Layers -->
+    <path d="M 326 150 C 362 150, 384 150, 420 150" fill="none" stroke="url(#flowBlue)" stroke-width="3" class="wire-flow"/>
+    <path d="M 420 200 C 384 200, 362 200, 326 200" fill="none" stroke="#10B981" stroke-width="2.5" class="wire-flow-rev" opacity="0.85"/>
+    <path d="M 716 150 C 752 150, 762 150, 798 150" fill="none" stroke="url(#flowOrange)" stroke-width="3" class="wire-flow"/>
+    <path d="M 798 200 C 762 200, 752 200, 716 200" fill="none" stroke="#0284C7" stroke-width="2.5" class="wire-flow-rev" opacity="0.85"/>
 
-  <!-- Moving Glowing Packets -->
-  <circle r="5" fill="#38BDF8" filter="url(#packetGlow)">
-    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 326 146 L 420 146"/>
-  </circle>
-  <circle r="4.5" fill="#34D399" filter="url(#packetGlow)">
-    <animateMotion dur="2.1s" repeatCount="indefinite" path="M 420 196 L 326 196"/>
-  </circle>
-  <circle r="5" fill="#FDBA74" filter="url(#packetGlow)">
-    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 716 146 L 798 146"/>
-  </circle>
-  <circle r="4.5" fill="#7DD3FC" filter="url(#packetGlow)">
-    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 798 196 L 716 196"/>
-  </circle>
+    <!-- Moving Glowing Packets -->
+    <circle r="5" fill="#0284C7" filter="url(#packetGlow)">
+      <animateMotion dur="1.8s" repeatCount="indefinite" path="M 326 150 L 420 150"/>
+    </circle>
+    <circle r="4.5" fill="#059669" filter="url(#packetGlow)">
+      <animateMotion dur="2.1s" repeatCount="indefinite" path="M 420 200 L 326 200"/>
+    </circle>
+    <circle r="5" fill="#F58220" filter="url(#packetGlow)">
+      <animateMotion dur="1.8s" repeatCount="indefinite" path="M 716 150 L 798 150"/>
+    </circle>
+    <circle r="4.5" fill="#0273A8" filter="url(#packetGlow)">
+      <animateMotion dur="2.2s" repeatCount="indefinite" path="M 798 200 L 716 200"/>
+    </circle>
 
-  <!-- STAGE 1: Field & Office Portals (3D Extruded Card) -->
-  <g class="card-1" filter="url(#cardShadow)">
-    <rect x="44" y="78" width="282" height="212" rx="22" fill="#024D73"/>
-    <rect x="40" y="70" width="282" height="212" rx="22" fill="url(#cardGradBlue)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
-    <rect x="58" y="88" width="112" height="24" rx="12" fill="#38BDF8" fill-opacity="0.2"/>
-    <text x="114" y="104" text-anchor="middle" fill="#7DD3FC" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="800">LAYER 01 · UI</text>
+    <!-- STAGE 1: Field & Office Portals (3D Extruded Crisp White + Ocean Card) -->
+    <g class="card-1" filter="url(#cardShadow)">
+      <rect x="44" y="82" width="282" height="214" rx="22" fill="#0273A8"/>
+      <rect x="40" y="74" width="282" height="214" rx="22" fill="#FFFFFF" stroke="#B8D8EE" stroke-width="1.6"/>
+      <rect x="58" y="92" width="112" height="24" rx="12" fill="#E6F4FC" stroke="#B8D8EE" stroke-width="1"/>
+      <text x="114" y="108" text-anchor="middle" fill="#025B87" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="800">LAYER 01 · UI</text>
 
-    <text x="58" y="138" fill="#FFFFFF" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="800">Mobile &amp; Laptop</text>
-    <text x="58" y="160" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600">React 18 · TypeScript · Tailwind</text>
+      <text x="58" y="142" fill="#0B192C" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="800">Mobile &amp; Laptop</text>
+      <text x="58" y="164" fill="#52657A" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">React 18 · TypeScript · Tailwind</text>
 
-    <rect x="58" y="178" width="246" height="36" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="72" y="200" fill="#E0F2FE" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700">Team Head 1-Tap Full &amp; Half Day</text>
+      <rect x="58" y="182" width="246" height="36" rx="12" fill="#F2F9FD" stroke="#CDE3F2"/>
+      <text x="72" y="204" fill="#025B87" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Team Head 1-Tap Full &amp; Half Day</text>
 
-    <rect x="58" y="224" width="246" height="36" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="72" y="246" fill="#FFEDD5" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700">5 Languages + 2x WhatsApp PNG</text>
+      <rect x="58" y="228" width="246" height="36" rx="12" fill="#FFF7EE" stroke="#FCD9B6"/>
+      <text x="72" y="250" fill="#C2590A" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">5 Languages + 2x WhatsApp PNG</text>
+    </g>
+
+    <!-- STAGE 2: Real-Time Express Core (3D Extruded Executive Navy Card) -->
+    <g class="card-2" filter="url(#cardShadow)">
+      <rect x="424" y="82" width="292" height="214" rx="22" fill="#0B192C"/>
+      <rect x="420" y="74" width="292" height="214" rx="22" fill="#FFFFFF" stroke="#0B192C" stroke-opacity="0.22" stroke-width="1.6"/>
+      <rect x="438" y="92" width="124" height="24" rx="12" fill="#0B192C"/>
+      <text x="500" y="108" text-anchor="middle" fill="#7DD3FC" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="800">LAYER 02 · API</text>
+
+      <text x="438" y="142" fill="#0B192C" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="800">WorkTrack Core</text>
+      <text x="438" y="164" fill="#52657A" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Node.js · Express · Zod · JWT</text>
+
+      <rect x="438" y="182" width="256" height="36" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="452" y="204" fill="#065F46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Authenticated SSE Broadcast</text>
+
+      <rect x="438" y="228" width="256" height="36" rx="12" fill="#F2F9FD" stroke="#CDE3F2"/>
+      <text x="452" y="250" fill="#025B87" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">ExcelJS (.xlsx) Export &amp; Restore</text>
+    </g>
+
+    <!-- STAGE 3: Permanent SQLite Vault (3D Extruded Warm Orange Card) -->
+    <g class="card-3" filter="url(#cardShadow)">
+      <rect x="802" y="82" width="282" height="214" rx="22" fill="#D96B0F"/>
+      <rect x="798" y="74" width="282" height="214" rx="22" fill="#FFFFFF" stroke="#F8CFA8" stroke-width="1.6"/>
+      <rect x="816" y="92" width="134" height="24" rx="12" fill="#FFF3E6" stroke="#F8CFA8" stroke-width="1"/>
+      <text x="883" y="108" text-anchor="middle" fill="#C2590A" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="800">LAYER 03 · VAULT</text>
+
+      <text x="816" y="142" fill="#0B192C" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="800">Permanent Data</text>
+      <text x="816" y="164" fill="#52657A" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">SQLite WAL · synchronous=FULL</text>
+
+      <rect x="816" y="182" width="246" height="36" rx="12" fill="#FFF7EE" stroke="#FCD9B6"/>
+      <text x="830" y="204" fill="#C2590A" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Rolling Daily Disk Backups</text>
+
+      <rect x="816" y="228" width="246" height="36" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <text x="830" y="250" fill="#065F46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12.5" font-weight="700">Auto Midnight Fresh Reset</text>
+    </g>
   </g>
 
-  <!-- STAGE 2: Real-Time Express Core (3D Extruded Card) -->
-  <g class="card-2" filter="url(#cardShadow)">
-    <rect x="424" y="78" width="292" height="212" rx="22" fill="#3B2E8A"/>
-    <rect x="420" y="70" width="292" height="212" rx="22" fill="url(#cardGradCore)" stroke="#A5B4FC" stroke-opacity="0.6" stroke-width="1.5"/>
-    <rect x="438" y="88" width="124" height="24" rx="12" fill="#818CF8" fill-opacity="0.25"/>
-    <text x="500" y="104" text-anchor="middle" fill="#C7D2FE" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="800">LAYER 02 · API</text>
-
-    <text x="438" y="138" fill="#FFFFFF" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="800">WorkTrack Core</text>
-    <text x="438" y="160" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600">Node.js · Express · Zod · JWT</text>
-
-    <rect x="438" y="178" width="256" height="36" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="452" y="200" fill="#D1FAE5" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700">Authenticated SSE Broadcast</text>
-
-    <rect x="438" y="224" width="256" height="36" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="452" y="246" fill="#E0F2FE" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700">ExcelJS (.xlsx) Export &amp; Restore</text>
-  </g>
-
-  <!-- STAGE 3: Permanent SQLite Vault (3D Extruded Card) -->
-  <g class="card-3" filter="url(#cardShadow)">
-    <rect x="802" y="78" width="282" height="212" rx="22" fill="#9E4A08"/>
-    <rect x="798" y="70" width="282" height="212" rx="22" fill="url(#cardGradVault)" stroke="#FDBA74" stroke-opacity="0.6" stroke-width="1.5"/>
-    <rect x="816" y="88" width="134" height="24" rx="12" fill="#F58220" fill-opacity="0.25"/>
-    <text x="883" y="104" text-anchor="middle" fill="#FDBA74" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="800">LAYER 03 · VAULT</text>
-
-    <text x="816" y="138" fill="#FFFFFF" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="800">Permanent Data</text>
-    <text x="816" y="160" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="600">SQLite WAL · synchronous=FULL</text>
-
-    <rect x="816" y="178" width="246" height="36" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="830" y="200" fill="#FFEDD5" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700">Rolling Daily Disk Backups</text>
-
-    <rect x="816" y="224" width="246" height="36" rx="12" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.1"/>
-    <text x="830" y="246" fill="#D1FAE5" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="700">Auto Midnight Fresh Reset</text>
-  </g>
+  <rect x="1.5" y="1.5" width="1117" height="335" rx="23" fill="none" stroke="#CBDCEB" stroke-width="1.5"/>
 </svg>

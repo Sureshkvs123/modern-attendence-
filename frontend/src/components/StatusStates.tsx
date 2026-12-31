@@ -5,10 +5,10 @@ export function LoadingState({ label }: { label?: string }) {
   const { t } = useLanguage();
   return (
     <div className="wt-card flex flex-col items-center justify-center py-16 text-center">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#ECE6FF]">
-        <Loader2 className="h-7 w-7 animate-spin text-[#4F39B3]" />
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F4FC] ring-1 ring-[#C5E3F6]">
+        <Loader2 className="h-7 w-7 animate-spin text-[#0273A8]" />
       </div>
-      <p className="mt-4 text-base font-bold text-[#2B2B33]">{label ?? t.loadingData}</p>
+      <p className="mt-4 text-base font-bold text-[#1E324A]">{label ?? t.loadingData}</p>
     </div>
   );
 }
@@ -51,9 +51,9 @@ export function EmptyState({
   description: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[22px] border-2 border-dashed border-[#C8C8D4] bg-[#FAFAFC] px-6 py-10 text-center">
-      <p className="text-base font-extrabold text-[#141417]">{title}</p>
-      <p className="mt-1.5 max-w-lg text-[14.5px] font-medium leading-relaxed text-[#3F3F49]">
+    <div className="flex flex-col items-center justify-center rounded-[22px] border-2 border-dashed border-[#C7D8EA] bg-[#F7FAFE] px-6 py-10 text-center">
+      <p className="text-base font-extrabold text-[#0B192C]">{title}</p>
+      <p className="mt-1.5 max-w-lg text-[14.5px] font-medium leading-relaxed text-[#475569]">
         {description}
       </p>
     </div>

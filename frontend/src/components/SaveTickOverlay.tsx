@@ -11,13 +11,13 @@ interface SaveTickOverlayProps {
 
 const BURST_DOTS: Array<{ x: string; y: string; color: string; size: number; delay: string }> = [
   { x: '-56px', y: '-42px', color: '#34D399', size: 9, delay: '120ms' },
-  { x: '0px', y: '-64px', color: '#DCD3FD', size: 8, delay: '140ms' },
+  { x: '0px', y: '-64px', color: '#38BDF8', size: 8, delay: '140ms' },
   { x: '56px', y: '-42px', color: '#34D399', size: 9, delay: '160ms' },
-  { x: '68px', y: '4px', color: '#FDE68A', size: 8, delay: '180ms' },
-  { x: '48px', y: '50px', color: '#A590F5', size: 9, delay: '200ms' },
+  { x: '68px', y: '4px', color: '#FB923C', size: 8, delay: '180ms' },
+  { x: '48px', y: '50px', color: '#0273A8', size: 9, delay: '200ms' },
   { x: '0px', y: '62px', color: '#34D399', size: 7, delay: '170ms' },
-  { x: '-48px', y: '50px', color: '#DCD3FD', size: 9, delay: '150ms' },
-  { x: '-68px', y: '4px', color: '#FDE68A', size: 8, delay: '130ms' },
+  { x: '-48px', y: '50px', color: '#38BDF8', size: 9, delay: '150ms' },
+  { x: '-68px', y: '4px', color: '#FB923C', size: 8, delay: '130ms' },
 ];
 
 /**
@@ -45,7 +45,7 @@ export function SaveTickOverlay({
       role="status"
       aria-live="polite"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#141417]/35 p-4 backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#071426]/40 p-4 backdrop-blur-[3px]"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -101,10 +101,10 @@ export function SaveTickOverlay({
           ))}
         </div>
 
-        <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-[#141417]">
+        <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-[#0B192C]">
           {title ?? t.updatedExclaim}
         </h3>
-        <p className="mt-1.5 text-[15px] font-bold leading-snug text-[#3F3F49]">{subtitle}</p>
+        <p className="mt-1.5 text-[15px] font-bold leading-snug text-[#475569]">{subtitle}</p>
 
         <div className="mt-5 flex w-full items-center justify-center">
           <button

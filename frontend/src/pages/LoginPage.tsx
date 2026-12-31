@@ -98,33 +98,47 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F2F3F7] p-4 sm:p-6">
+    <div className="min-h-screen bg-[#F4F7FB] p-4 sm:p-6">
       <div className="mx-auto grid min-h-[calc(100vh-48px)] max-w-6xl grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left Obsidian Brand Panel */}
-        <div className="relative hidden flex-col justify-between overflow-hidden rounded-[32px] bg-[#141417] p-10 text-white shadow-rail lg:col-span-6 lg:flex">
-          <div className="flex items-center justify-between gap-3">
+        {/* Left Executive Ocean Navy Brand Panel */}
+        <div className="relative hidden flex-col justify-between overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-[#071426] via-[#0B192C] to-[#0E2A47] p-10 text-white shadow-rail lg:col-span-6 lg:flex">
+          {/* Subtle Top Accent Bar & Volumetric Blue/Orange Depth Glows */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0273A8] via-[#38BDF8] to-[#F58220]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#0284C7]/25 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-[#F58220]/18 blur-3xl"
+          />
+
+          <div className="relative z-10 flex items-center justify-between gap-3">
             <WorkTrackLogo variant="dark" />
             <TextSizeToggle variant="dark" />
           </div>
 
           <div className="relative z-10 max-w-md space-y-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCD3FD] px-4 py-1.5 text-xs font-extrabold text-[#141417]">
-              <ShieldCheck className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#0273A8]/25 px-4 py-1.5 text-xs font-extrabold text-[#E0F2FE]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#FDBA74]" />
               {t.portalAccessOnly}
             </span>
             <h1 className="text-[32px] font-extrabold leading-[1.18] tracking-[-0.02em]">
               {t.loginHeroHeadline}
             </h1>
-            <p className="text-[15px] leading-relaxed text-zinc-200">{t.loginHeroDesc}</p>
+            <p className="text-[15px] leading-relaxed text-slate-300">{t.loginHeroDesc}</p>
 
             <div className="grid grid-cols-2 gap-3.5 pt-2">
-              <div className="rounded-[20px] border border-white/10 bg-white/[0.08] p-4">
-                <p className="text-sm font-extrabold text-[#DCD3FD]">{t.loginFeature1Title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-200">{t.loginFeature1Desc}</p>
+              <div className="rounded-[20px] border border-[#38BDF8]/20 bg-white/[0.06] p-4 backdrop-blur-sm">
+                <p className="text-sm font-extrabold text-[#7DD3FC]">{t.loginFeature1Title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">{t.loginFeature1Desc}</p>
               </div>
-              <div className="rounded-[20px] border border-white/10 bg-white/[0.08] p-4">
-                <p className="text-sm font-extrabold text-[#DCD3FD]">{t.loginFeature2Title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-200">{t.loginFeature2Desc}</p>
+              <div className="rounded-[20px] border border-[#F58220]/25 bg-white/[0.06] p-4 backdrop-blur-sm">
+                <p className="text-sm font-extrabold text-[#FDBA74]">{t.loginFeature2Title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-slate-300">{t.loginFeature2Desc}</p>
               </div>
             </div>
           </div>
@@ -133,7 +147,7 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
             <Logo3DShowcase size="lg" />
           </div>
 
-          <p className="relative z-10 text-xs font-semibold text-zinc-400">{t.loginBrandFooter}</p>
+          <p className="relative z-10 text-xs font-semibold text-slate-400">{t.loginBrandFooter}</p>
         </div>
 
         {/* Right Panel: Instant 1-Tap Switcher (when AUTH_REQUIRED=false) OR Common Login (when deployed) */}
@@ -154,10 +168,10 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
               <div className="wt-card space-y-5 rounded-[28px] p-7 sm:p-9">
                 <div>
                   <span className="wt-pill-lavender">{t.noPasswordNeededBadge}</span>
-                  <h2 className="mt-3 text-[26px] font-extrabold tracking-[-0.02em] text-[#141417]">
+                  <h2 className="mt-3 text-[26px] font-extrabold tracking-[-0.02em] text-[#0B192C]">
                     {t.choosePortalTitle}
                   </h2>
-                  <p className="mt-1 text-[15px] font-medium text-[#3F3F49]">
+                  <p className="mt-1 text-[15px] font-medium text-[#475569]">
                     {t.choosePortalDesc}
                   </p>
                 </div>
@@ -175,19 +189,19 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
                   className="wt-btn-primary w-full justify-between px-6 py-4 text-base"
                 >
                   <span className="inline-flex items-center gap-3">
-                    <ShieldCheck className="h-5 w-5 text-[#DCD3FD]" />
+                    <ShieldCheck className="h-5 w-5 text-[#FDBA74]" />
                     {t.openAdminPortalBtn}
                   </span>
                   <ArrowRight className="h-5 w-5" />
                 </button>
 
-                <div className="space-y-3 border-t border-black/10 pt-5">
-                  <p className="text-sm font-extrabold text-[#141417]">
+                <div className="space-y-3 border-t border-[#E2EAF4] pt-5">
+                  <p className="text-sm font-extrabold text-[#0B192C]">
                     {t.teamHeadPortalsHeading} ({availableHeads.length})
                   </p>
 
                   {availableHeads.length === 0 ? (
-                    <p className="rounded-2xl bg-[#F6F6FA] p-4 text-sm font-medium text-[#3F3F49]">
+                    <p className="rounded-2xl border border-[#DCE7F3] bg-[#F7FAFE] p-4 text-sm font-medium text-[#475569]">
                       {t.noHeadsPortalHint}
                     </p>
                   ) : (
@@ -198,20 +212,20 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
                           type="button"
                           disabled={submitting}
                           onClick={() => void handleDirectEnter('team_head', head.id)}
-                          className="flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-[#CFCFD9] bg-white px-5 py-3.5 text-left transition-all hover:border-[#0273A8] hover:bg-[#F2F9FD]"
+                          className="flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-[#D2DFEE] bg-white px-5 py-3.5 text-left transition-all hover:border-[#0273A8] hover:bg-[#F2F9FD]"
                         >
                           <div className="min-w-0">
-                            <p className="flex items-center gap-2 text-base font-extrabold text-[#141417]">
+                            <p className="flex items-center gap-2 text-base font-extrabold text-[#0B192C]">
                               <UserCheck className="h-4 w-4 shrink-0 text-[#0273A8]" />
                               <span className="truncate">{head.fullName}</span>
                             </p>
-                            <p className="mt-0.5 truncate text-xs font-semibold text-[#4A4A55]">
+                            <p className="mt-0.5 truncate text-xs font-semibold text-[#52657A]">
                               {head.teamNames.length > 0
                                 ? head.teamNames.join(', ')
                                 : t.noTeamAssignedLabel}
                             </p>
                           </div>
-                          <ArrowRight className="h-5 w-5 shrink-0 text-[#141417]" />
+                          <ArrowRight className="h-5 w-5 shrink-0 text-[#0273A8]" />
                         </button>
                       ))}
                     </div>
@@ -221,18 +235,18 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
             ) : (
               <div className="wt-card space-y-5 rounded-[28px] p-7 sm:p-9">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F4FA] px-3.5 py-1 text-xs font-extrabold text-[#025B87]">
-                    <ShieldCheck className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F4FA] px-3.5 py-1 text-xs font-extrabold text-[#025B87] ring-1 ring-[#C5E3F6]">
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#F58220]" />
                     {t.portalAccessOnly}
                   </span>
-                  <h2 className="mt-3 text-[26px] font-extrabold tracking-[-0.02em] text-[#141417]">
+                  <h2 className="mt-3 text-[26px] font-extrabold tracking-[-0.02em] text-[#0B192C]">
                     {t.signInTitle}
                   </h2>
-                  <p className="mt-1 text-[14.5px] font-medium text-[#3F3F49]">{t.signInDesc}</p>
+                  <p className="mt-1 text-[14.5px] font-medium text-[#475569]">{t.signInDesc}</p>
                 </div>
 
                 {/* Clean Role Selector: Admin vs Team Head */}
-                <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[#EEF2F7] p-1.5">
+                <div className="grid grid-cols-2 gap-2 rounded-2xl bg-[#EEF4FA] p-1.5 ring-1 ring-[#DCE7F3]">
                   <button
                     type="button"
                     onClick={() => {
@@ -241,8 +255,8 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
                     }}
                     className={`flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-extrabold transition-all ${
                       role === 'admin'
-                        ? 'bg-[#141417] text-white shadow-sm'
-                        : 'text-[#3F3F49] hover:text-[#141417]'
+                        ? 'bg-[#0B192C] text-white shadow-sm'
+                        : 'text-[#475569] hover:text-[#0B192C]'
                     }`}
                   >
                     <ShieldCheck className="h-4 w-4" />
@@ -257,7 +271,7 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
                     className={`flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-extrabold transition-all ${
                       role === 'team_head'
                         ? 'bg-[#0273A8] text-white shadow-sm'
-                        : 'text-[#3F3F49] hover:text-[#141417]'
+                        : 'text-[#475569] hover:text-[#0B192C]'
                     }`}
                   >
                     <UserCheck className="h-4 w-4" />
@@ -276,11 +290,11 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
                     <div>
                       <span className="wt-label">{t.selectHeadToLogin}</span>
                       {availableHeads.length === 0 ? (
-                        <p className="rounded-2xl bg-[#F6F6FA] p-3.5 text-xs font-semibold text-[#4A4A55]">
+                        <p className="rounded-2xl bg-[#F7FAFE] p-3.5 text-xs font-semibold text-[#52657A]">
                           {t.noHeadsPortalHint}
                         </p>
                       ) : (
-                        <div className="flex max-h-36 flex-wrap gap-2 overflow-y-auto rounded-2xl border border-[#DFDFE8] bg-[#FAFAFC] p-2.5">
+                        <div className="flex max-h-36 flex-wrap gap-2 overflow-y-auto rounded-2xl border border-[#DCE7F3] bg-[#F8FBFE] p-2.5">
                           {availableHeads.map((h) => {
                             const active = selectedHeadId === h.id;
                             return (
@@ -291,7 +305,7 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
                                 className={`min-h-[40px] rounded-full px-4 py-1.5 text-sm font-extrabold transition-all ${
                                   active
                                     ? 'bg-[#0273A8] text-white shadow-sm'
-                                    : 'bg-white text-[#141417] ring-1 ring-black/15 hover:bg-[#E8F4FA]'
+                                    : 'bg-white text-[#0B192C] ring-1 ring-[#CBD7E6] hover:bg-[#E8F4FA]'
                                 }`}
                               >
                                 {h.fullName}
@@ -309,7 +323,7 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
                       {t.usernameLabel}
                     </label>
                     <div className="relative">
-                      <User className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-[#4A4A55]" />
+                      <User className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-[#52657A]" />
                       <input
                         id="portal-username"
                         type="text"
@@ -329,7 +343,7 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
                       {t.passwordLabel}
                     </label>
                     <div className="relative">
-                      <Lock className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-[#4A4A55]" />
+                      <Lock className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-[#52657A]" />
                       <input
                         id="portal-password"
                         type={showPassword ? 'text' : 'password'}
@@ -344,7 +358,7 @@ export function LoginPage({ forceSwitch = false }: { forceSwitch?: boolean }) {
                       <button
                         type="button"
                         onClick={() => setShowPassword((s) => !s)}
-                        className="absolute right-2.5 top-2 inline-flex min-h-[34px] items-center gap-1 rounded-xl bg-[#F2F3F7] px-2.5 text-xs font-bold text-[#141417] hover:bg-[#E4E4EE]"
+                        className="absolute right-2.5 top-2 inline-flex min-h-[34px] items-center gap-1 rounded-xl bg-[#EEF4FA] px-2.5 text-xs font-bold text-[#0B192C] hover:bg-[#DCEAF6]"
                         aria-label={showPassword ? t.hideBtn : t.showBtn}
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

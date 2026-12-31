@@ -112,13 +112,13 @@
 @keyframes wtRippleWave {
   0% {
     box-shadow:
-      0 0 0 0 rgba(101, 76, 214, 0.55),
-      0 0 0 0 rgba(220, 211, 253, 0.8);
+      0 0 0 0 rgba(2, 115, 168, 0.55),
+      0 0 0 0 rgba(245, 130, 32, 0.55);
   }
   100% {
     box-shadow:
-      0 0 0 13px rgba(101, 76, 214, 0),
-      0 0 0 24px rgba(220, 211, 253, 0);
+      0 0 0 13px rgba(2, 115, 168, 0),
+      0 0 0 24px rgba(245, 130, 32, 0);
   }
 }
 
@@ -404,10 +404,10 @@
 @keyframes wtNavGlow {
   0%,
   100% {
-    box-shadow: 0 6px 22px -6px rgba(220, 211, 253, 0.55);
+    box-shadow: 0 8px 22px -6px rgba(2, 115, 168, 0.55);
   }
   50% {
-    box-shadow: 0 8px 28px -4px rgba(197, 182, 250, 0.85);
+    box-shadow: 0 10px 28px -4px rgba(14, 165, 233, 0.72);
   }
 }
 
@@ -433,8 +433,8 @@
       system-ui,
       -apple-system,
       sans-serif;
-    background-color: #f2f3f7;
-    color: #141417;
+    background-color: #f4f7fb;
+    color: #0b192c;
     overflow-x: hidden;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -448,14 +448,14 @@
 
 @layer components {
   .wt-card {
-    @apply rounded-[24px] border border-black/[0.08] bg-white shadow-card transition-all duration-200;
+    @apply rounded-[24px] border border-[#E2EAF4] bg-white shadow-card transition-all duration-200;
   }
 
   .wt-card-interactive {
-    @apply rounded-[24px] border border-black/[0.08] bg-white shadow-card transition-all duration-200 hover:-translate-y-1.5 hover:border-[#A590F5] hover:shadow-elevated;
+    @apply rounded-[24px] border border-[#E2EAF4] bg-white shadow-card transition-all duration-200 hover:-translate-y-1.5 hover:border-[#0273A8]/55 hover:shadow-elevated;
   }
 
-  /* Unique cursor-tracking 3D tilt & glowing lavender spotlight card */
+  /* Executive cursor-tracking 3D tilt & Ocean Blue / Warm Orange spotlight card */
   .wt-spotlight-card {
     position: relative;
     overflow: hidden;
@@ -472,10 +472,10 @@
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      320px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(124, 101, 232, 0.24),
-      rgba(220, 211, 253, 0.12) 45%,
-      transparent 72%
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(2, 115, 168, 0.14),
+      rgba(245, 130, 32, 0.08) 46%,
+      transparent 74%
     );
     opacity: 0;
     transition: opacity 220ms ease;
@@ -488,20 +488,27 @@
   }
 
   .wt-card-subtle {
-    @apply rounded-[22px] border border-black/[0.08] bg-[#F6F6FA];
+    @apply rounded-[22px] border border-[#DCE7F3] bg-[#F7FAFE];
   }
 
   .wt-card-dark {
-    @apply rounded-[24px] border border-white/[0.1] bg-[#141417] text-white shadow-elevated;
+    @apply rounded-[24px] border border-white/[0.1] bg-[#0B192C] text-white shadow-elevated;
   }
 
-  /* Living flowing lavender-violet hero banner with crisp sheen */
+  /* Clean Architectural Ocean-Sky & Warm Apricot Glass Hero Banner */
   .wt-hero-card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(125deg, #f3efff 0%, #e4dbfd 28%, #d7cbfc 54%, #ebe4ff 78%, #f5f1ff 100%);
+    background: linear-gradient(
+      125deg,
+      #ffffff 0%,
+      #eef7fd 32%,
+      #e2f2fc 58%,
+      #fff5ea 86%,
+      #ffffff 100%
+    );
     background-size: 240% 240%;
-    animation: wtGradientFlow 7.5s ease-in-out infinite;
+    animation: wtGradientFlow 8.5s ease-in-out infinite;
   }
 
   .wt-hero-card::after {
@@ -568,7 +575,7 @@
   }
 
   .wt-logo-rim {
-    background: linear-gradient(135deg, #dcd3fd, #34d399, #7c65e8, #dcd3fd);
+    background: linear-gradient(135deg, #0273a8, #38bdf8, #f58220, #0273a8);
     background-size: 260% 260%;
     animation: wtLogoRimShift 4.5s ease-in-out infinite;
   }
@@ -812,35 +819,35 @@
     animation: wtSheenSweep 3.4s ease-in-out infinite;
   }
 
-  /* Larger, high-contrast inputs with clear borders for easy reading & tapping */
+  /* Larger, high-contrast inputs with Ocean Blue focus ring for crisp readability */
   .wt-input {
-    @apply min-h-[48px] w-full rounded-2xl border-2 border-[#CFCFD9] bg-white px-4 py-2.5 text-[15px] font-semibold text-[#141417] placeholder-[#6B6B76] transition-all duration-150 focus:border-[#654CD6] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#DCD3FD]/80 disabled:bg-[#F2F3F7] disabled:text-[#6B6B76];
+    @apply min-h-[48px] w-full rounded-2xl border-2 border-[#CBD7E6] bg-white px-4 py-2.5 text-[15px] font-semibold text-[#0B192C] placeholder-[#64748B] transition-all duration-150 focus:border-[#0273A8] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0273A8]/15 disabled:bg-[#F4F7FB] disabled:text-[#64748B];
   }
 
   /* Clear, dark, readable field labels */
   .wt-label {
-    @apply mb-2 block text-[13.5px] font-bold tracking-[0.01em] text-[#2B2B33];
+    @apply mb-2 block text-[13.5px] font-bold tracking-[0.01em] text-[#1E324A];
   }
 
-  /* Generous >= 48px touch-target buttons with smooth tactile press */
+  /* Generous >= 48px touch-target buttons with Executive Navy + Ocean Blue finish */
   .wt-btn-primary {
-    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#141417] px-6 py-3 text-[15px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#2A2A32] hover:shadow-lg active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#141417]/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#0B192C] via-[#0E2B4B] to-[#0273A8] px-6 py-3 text-[15px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(2,115,168,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#0E223D] hover:via-[#025B87] hover:to-[#0284C7] hover:shadow-[0_14px_28px_-10px_rgba(2,115,168,0.65)] active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#0273A8]/25 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
   }
 
   .wt-btn-accent {
-    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#141417] px-6 py-3 text-[15px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#2A2A32] active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#DCD3FD] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#F58220] to-[#EA580C] px-6 py-3 text-[15px] font-bold text-white shadow-[0_10px_24px_-10px_rgba(245,130,32,0.55)] transition-all duration-150 hover:-translate-y-0.5 hover:from-[#EA7212] hover:to-[#D9530A] active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#F58220]/30 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .wt-btn-lavender {
-    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border-2 border-[#B9A7F8] bg-[#E8E1FE] px-6 py-3 text-[15px] font-extrabold text-[#1E1547] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#DCD3FD] hover:shadow-md active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#DCD3FD] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border-2 border-[#B3DAF0] bg-[#E8F4FC] px-6 py-3 text-[15px] font-extrabold text-[#02547D] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0273A8]/60 hover:bg-[#D6ECFA] hover:shadow-md active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#0273A8]/20 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .wt-btn-whatsapp {
-    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-emerald-700 px-6 py-3 text-[15px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-emerald-800 hover:shadow-lg active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-emerald-600/25 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-emerald-700 px-6 py-3 text-[15px] font-bold text-white shadow-[0_10px_22px_-10px_rgba(4,120,87,0.48)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-emerald-800 hover:shadow-lg active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-emerald-600/25 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .wt-btn-secondary {
-    @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-2 border-[#CFCFD9] bg-white px-5 py-2.5 text-[14.5px] font-bold text-[#141417] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#9E9EB0] hover:bg-[#F5F5FA] hover:shadow-sm active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#DCD3FD]/70 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-2 border-[#D2DFEE] bg-white px-5 py-2.5 text-[14.5px] font-bold text-[#0B192C] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0273A8]/55 hover:bg-[#F2F8FD] hover:shadow-sm active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#0273A8]/15 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .wt-btn-danger-soft {
@@ -852,11 +859,11 @@
   }
 
   .wt-pill-dark {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-[#141417] px-3.5 py-1.5 text-xs font-bold text-white;
+    @apply inline-flex items-center gap-1.5 rounded-full bg-[#0B192C] px-3.5 py-1.5 text-xs font-bold text-white;
   }
 
   .wt-pill-lavender {
-    @apply inline-flex items-center gap-1.5 rounded-full bg-[#E8E1FE] px-3.5 py-1 text-xs font-extrabold text-[#38248F];
+    @apply inline-flex items-center gap-1.5 rounded-full bg-[#E6F4FC] px-3.5 py-1 text-xs font-extrabold text-[#025B87] ring-1 ring-[#C5E3F6];
   }
 }
 
@@ -919,9 +926,9 @@ input[type='number'] {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(20, 20, 23, 0.22);
+  background: rgba(2, 115, 168, 0.24);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(20, 20, 23, 0.36);
+  background: rgba(2, 115, 168, 0.44);
 }

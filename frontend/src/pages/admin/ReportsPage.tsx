@@ -247,10 +247,10 @@ export function ReportsPage() {
             <div className="space-y-4 xl:col-span-5">
               <div className="wt-card space-y-5 p-6">
                 <div>
-                  <h2 className="text-lg font-extrabold tracking-[-0.02em] text-[#141417]">
+                  <h2 className="text-lg font-extrabold tracking-[-0.02em] text-[#0B192C]">
                     {t.dailySummaryImage}
                   </h2>
-                  <p className="mt-1 text-sm font-medium text-[#4A4A55]">
+                  <p className="mt-1 text-sm font-medium text-[#52657A]">
                     {formatDisplayDate(report.date, lang)}
                   </p>
                 </div>
@@ -325,7 +325,7 @@ export function ReportsPage() {
                   </div>
                 )}
 
-                <div className="flex items-start gap-2.5 rounded-2xl bg-[#FAFAFC] p-4 text-xs font-medium text-[#5C5C66]">
+                <div className="flex items-start gap-2.5 rounded-2xl border border-[#DCE7F3] bg-[#F7FAFE] p-4 text-xs font-medium text-[#475569]">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0273A8]" />
                   <p>
                     {nativeFileShareSupported

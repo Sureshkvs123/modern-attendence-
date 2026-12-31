@@ -176,8 +176,8 @@ export function TeamsDepartmentsPage() {
             <div className="space-y-5">
               <form onSubmit={handleSaveDepartment} className="wt-card space-y-3.5 p-5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#141417]">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ECE6FF] text-[#4F39B3]">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#0B192C]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6F4FC] text-[#0273A8] ring-1 ring-[#C5E3F6]">
                       <Building2 className="h-4 w-4" />
                     </span>
                     {editingDeptId ? t.editGroupTitle : t.addGroupTitle}
@@ -189,7 +189,7 @@ export function TeamsDepartmentsPage() {
                         setEditingDeptId(null);
                         setDeptName('');
                       }}
-                      className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F2F3F7] text-[#5C5C66]"
+                      className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EEF4FA] text-[#475569]"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -216,8 +216,8 @@ export function TeamsDepartmentsPage() {
               </form>
 
               <div className="wt-card overflow-hidden">
-                <div className="flex items-center justify-between border-b border-black/[0.06] px-5 py-3.5">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#7B7B86]">
+                <div className="flex items-center justify-between border-b border-[#E2EAF4] px-5 py-3.5">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748B]">
                     {t.groupsHeading}
                   </span>
                   <span className="wt-pill-lavender tabular-nums">{departments.length}</span>
@@ -227,15 +227,15 @@ export function TeamsDepartmentsPage() {
                     <EmptyState title={t.noGroupsYet} description={t.noGroupsDesc} />
                   </div>
                 ) : (
-                  <ul className="divide-y divide-black/[0.05]">
+                  <ul className="divide-y divide-[#EEF3F8]">
                     {departments.map((d) => (
                       <li
                         key={d.id}
-                        className="flex items-center justify-between gap-2 px-5 py-3.5 transition-colors hover:bg-[#FAFAFC]"
+                        className="flex items-center justify-between gap-2 px-5 py-3.5 transition-colors hover:bg-[#F8FBFE]"
                       >
                         <div>
-                          <p className="text-sm font-bold text-[#141417]">{d.name}</p>
-                          <p className="text-xs font-medium text-[#7B7B86]">
+                          <p className="text-sm font-bold text-[#0B192C]">{d.name}</p>
+                          <p className="text-xs font-medium text-[#64748B]">
                             {d.teamCount ?? 0}{' '}
                             {(d.teamCount ?? 0) === 1 ? t.teamSingular : t.teamPlural}
                           </p>
@@ -247,7 +247,7 @@ export function TeamsDepartmentsPage() {
                               setEditingDeptId(d.id);
                               setDeptName(d.name);
                             }}
-                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#CFCFD9] bg-white px-3.5 py-1 text-xs font-bold text-[#141417] hover:bg-[#ECE6FF]"
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#CBD7E6] bg-white px-3.5 py-1 text-xs font-bold text-[#0B192C] hover:border-[#0273A8]/50 hover:bg-[#EAF5FC]"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                             {t.editBtn}
@@ -272,8 +272,8 @@ export function TeamsDepartmentsPage() {
             <div className="space-y-5 xl:col-span-2">
               <form onSubmit={handleSaveTeam} className="wt-card space-y-4 p-5 sm:p-6">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#141417]">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#141417] text-[#DCD3FD]">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#0B192C]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0B192C] text-[#38BDF8]">
                       <Users className="h-4 w-4" />
                     </span>
                     {editingTeamId ? t.editTeamTitle : t.addTeamTitle}
@@ -287,7 +287,7 @@ export function TeamsDepartmentsPage() {
                         setTeamStrength('10');
                         setTeamActive(true);
                       }}
-                      className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F2F3F7] text-[#5C5C66]"
+                      className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EEF4FA] text-[#475569]"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -346,12 +346,12 @@ export function TeamsDepartmentsPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#4C4C55]">
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#475569]">
                     <input
                       type="checkbox"
                       checked={teamActive}
                       onChange={(e) => setTeamActive(e.target.checked)}
-                      className="h-4 w-4 rounded border-[#DFDFE6] accent-[#654CD6]"
+                      className="h-4 w-4 rounded border-[#CBD7E6] accent-[#0273A8]"
                     />
                     {t.teamActiveCheckbox}
                   </label>
@@ -371,8 +371,8 @@ export function TeamsDepartmentsPage() {
               </form>
 
               <div className="wt-card overflow-hidden">
-                <div className="flex items-center justify-between border-b border-black/[0.06] px-6 py-3.5">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#7B7B86]">
+                <div className="flex items-center justify-between border-b border-[#E2EAF4] px-6 py-3.5">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#64748B]">
                     {t.teamsHeading}
                   </span>
                   <span className="wt-pill-dark tabular-nums">{teams.length}</span>
@@ -388,13 +388,13 @@ export function TeamsDepartmentsPage() {
                 ) : (
                   <>
                     {/* Clean Mobile Team Cards (phones only — laptop keeps the exact table below) */}
-                    <div className="divide-y divide-black/[0.06] md:hidden">
+                    <div className="divide-y divide-[#EEF3F8] md:hidden">
                       {teams.map((tm) => (
                         <div key={tm.id} className="space-y-3 p-4">
                           <div className="flex items-start justify-between gap-2">
                             <div>
-                              <p className="text-base font-extrabold text-[#141417]">{tm.name}</p>
-                              <p className="text-xs font-semibold text-[#6E6E78]">
+                              <p className="text-base font-extrabold text-[#0B192C]">{tm.name}</p>
+                              <p className="text-xs font-semibold text-[#64748B]">
                                 {tm.departmentName} · {t.sizeCol}: {tm.totalStrength}
                               </p>
                             </div>
@@ -403,8 +403,8 @@ export function TeamsDepartmentsPage() {
                               onClick={() => void handleToggleTeamActive(tm)}
                               className={`inline-flex shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
                                 tm.isActive
-                                  ? 'bg-[#ECE6FF] text-[#4F39B3]'
-                                  : 'bg-[#F2F3F7] text-[#6E6E78]'
+                                  ? 'bg-[#E6F4FC] text-[#025B87] ring-1 ring-[#C5E3F6]'
+                                  : 'bg-[#EEF4FA] text-[#64748B]'
                               }`}
                             >
                               {tm.isActive ? t.activeBadge : t.inactiveBadge}
@@ -442,7 +442,7 @@ export function TeamsDepartmentsPage() {
                     {/* Full Laptop / Desktop Table (unchanged) */}
                     <div className="hidden overflow-x-auto md:block">
                     <table className="w-full text-left text-sm">
-                      <thead className="border-b border-black/[0.06] bg-[#FAFAFC] text-[11px] font-bold uppercase tracking-[0.06em] text-[#7B7B86]">
+                      <thead className="border-b border-[#E2EAF4] bg-[#F7FAFE] text-[11px] font-bold uppercase tracking-[0.06em] text-[#52657A]">
                         <tr>
                           <th className="px-6 py-3">{t.teamNameLabel}</th>
                           <th className="px-4 py-3">{t.groupLabel}</th>
@@ -452,17 +452,17 @@ export function TeamsDepartmentsPage() {
                           <th className="px-6 py-3 text-right">{t.actionsCol}</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-black/[0.05]">
+                      <tbody className="divide-y divide-[#EEF3F8]">
                         {teams.map((tm) => (
-                          <tr key={tm.id} className="transition-colors hover:bg-[#FAFAFC]">
-                            <td className="px-6 py-3.5 font-bold text-[#141417]">{tm.name}</td>
-                            <td className="px-4 py-3.5 text-xs font-medium text-[#6E6E78]">
+                          <tr key={tm.id} className="transition-colors hover:bg-[#F8FBFE]">
+                            <td className="px-6 py-3.5 font-bold text-[#0B192C]">{tm.name}</td>
+                            <td className="px-4 py-3.5 text-xs font-medium text-[#52657A]">
                               {tm.departmentName}
                             </td>
-                            <td className="px-4 py-3.5 text-right font-extrabold text-[#141417] tabular-nums">
+                            <td className="px-4 py-3.5 text-right font-extrabold text-[#0B192C] tabular-nums">
                               {tm.totalStrength}
                             </td>
-                            <td className="px-4 py-3.5 text-right text-xs font-semibold text-[#6E6E78] tabular-nums">
+                            <td className="px-4 py-3.5 text-right text-xs font-semibold text-[#52657A] tabular-nums">
                               {tm.headCount ?? 0}
                             </td>
                             <td className="px-4 py-3.5">
@@ -471,8 +471,8 @@ export function TeamsDepartmentsPage() {
                                 onClick={() => void handleToggleTeamActive(tm)}
                                 className={`inline-flex rounded-full px-3 py-0.5 text-[11px] font-bold transition-colors ${
                                   tm.isActive
-                                    ? 'bg-[#ECE6FF] text-[#4F39B3] hover:bg-[#DCD3FD]'
-                                    : 'bg-[#F2F3F7] text-[#6E6E78] hover:bg-[#E4E4EC]'
+                                    ? 'bg-[#E6F4FC] text-[#025B87] ring-1 ring-[#C5E3F6] hover:bg-[#D2EBF8]'
+                                    : 'bg-[#EEF4FA] text-[#64748B] hover:bg-[#E2EAF4]'
                                 }`}
                               >
                                 {tm.isActive ? t.activeBadge : t.inactiveBadge}
@@ -489,7 +489,7 @@ export function TeamsDepartmentsPage() {
                                     setTeamStrength(String(tm.totalStrength));
                                     setTeamActive(tm.isActive);
                                   }}
-                                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#CFCFD9] bg-white px-3.5 py-1 text-xs font-bold text-[#141417] hover:bg-[#ECE6FF]"
+                                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#CBD7E6] bg-white px-3.5 py-1 text-xs font-bold text-[#0B192C] hover:border-[#0273A8]/50 hover:bg-[#EAF5FC]"
                                 >
                                   <Edit2 className="h-3.5 w-3.5" />
                                   {t.editBtn}

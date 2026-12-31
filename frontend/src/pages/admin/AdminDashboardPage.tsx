@@ -192,34 +192,34 @@ export function AdminDashboardPage() {
               <LanguageSwitcher variant="bar" />
             </div>
 
-            {/* Clean Hero Banner with Flowing Mesh Gradient & True 3D Logo Showcase */}
-            <section className="wt-hero-card rounded-[24px] border border-[#CFC3FC] p-5 sm:rounded-[28px] sm:p-8">
+            {/* Clean Hero Banner with Ocean-Sky & Warm Apricot Architectural Gradient & True 3D Logo Showcase */}
+            <section className="wt-hero-card rounded-[24px] border border-[#CBE3F4] p-5 shadow-card sm:rounded-[28px] sm:p-8">
               <HeroMotionBackdrop />
               <div className="relative z-10 flex flex-col items-center justify-between gap-4 md:flex-row md:gap-6">
                 <div className="w-full max-w-2xl space-y-2.5 sm:space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#2B1D6B] shadow-sm sm:px-4 sm:text-sm">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#025B87] shadow-sm ring-1 ring-[#CBE3F4] sm:px-4 sm:text-sm">
                       <CalendarDays className="h-4 w-4 text-[#0273A8]" />
                       <span>
                         {data.siteName} · {formatLongDate(data.date, lang)}
                       </span>
                     </span>
-                    <span className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-extrabold text-white sm:px-3.5 sm:py-1.5 sm:text-xs">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-3 py-1 text-[11px] font-extrabold text-white shadow-sm sm:px-3.5 sm:py-1.5 sm:text-xs">
                       <LiveWaveBars colorClass="bg-emerald-300" />
                       {t.liveSyncReady}
                     </span>
                   </div>
 
-                  <h1 className="text-[24px] font-extrabold leading-tight tracking-[-0.02em] text-[#141417] sm:text-[34px]">
+                  <h1 className="text-[24px] font-extrabold leading-tight tracking-[-0.02em] text-[#0B192C] sm:text-[34px]">
                     {t.overviewTitle}
                   </h1>
 
-                  <p className="text-[14.5px] font-semibold leading-relaxed text-[#2D2457] sm:text-[15.5px]">
+                  <p className="text-[14.5px] font-semibold leading-relaxed text-[#334155] sm:text-[15.5px]">
                     {data.kpis.activeTeams === 0 ? (
                       t.overviewEmptySubtitle
                     ) : (
                       <>
-                        <span className="inline-flex items-center rounded-lg bg-white/85 px-2.5 py-0.5 font-extrabold text-[#141417] tabular-nums">
+                        <span className="inline-flex items-center rounded-lg bg-white/90 px-2.5 py-0.5 font-extrabold text-[#025B87] ring-1 ring-[#CBE3F4] tabular-nums">
                           <AnimatedCounter value={data.kpis.todayWorkersPresent} />{' '}
                           {data.kpis.todayWorkersPresent === 1 ? t.memberSingular : t.memberPlural}
                         </span>{' '}
@@ -231,13 +231,13 @@ export function AdminDashboardPage() {
                   <div className="grid grid-cols-1 gap-2.5 pt-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:pt-2">
                     {data.kpis.activeTeams === 0 ? (
                       <Link to="/admin/teams" className="wt-btn-primary w-full sm:w-auto">
-                        <Plus className="h-5 w-5 text-[#DCD3FD]" />
+                        <Plus className="h-5 w-5 text-[#FDBA74]" />
                         {t.addFirstTeam}
                         <ArrowRight className="h-4 w-4" />
                       </Link>
                     ) : (
                       <Link to="/admin/mark-attendance" className="wt-btn-primary w-full sm:w-auto">
-                        <ClipboardCheck className="h-5 w-5 text-[#DCD3FD]" />
+                        <ClipboardCheck className="h-5 w-5 text-[#7DD3FC]" />
                         {t.markAttendanceBtn}
                         <ArrowRight className="h-4 w-4" />
                       </Link>
@@ -270,7 +270,7 @@ export function AdminDashboardPage() {
                 {[
                   {
                     step: t.step1,
-                    badgeClass: 'bg-[#141417] text-[#DCD3FD]',
+                    badgeClass: 'bg-[#0B192C] text-[#7DD3FC]',
                     title: t.step1Title,
                     desc: t.step1Desc,
                     cta: t.step1Cta,
@@ -278,7 +278,7 @@ export function AdminDashboardPage() {
                   },
                   {
                     step: t.step2,
-                    badgeClass: 'bg-[#E8E1FE] text-[#2B1D6B]',
+                    badgeClass: 'bg-[#E6F4FC] text-[#025B87] ring-1 ring-[#C5E3F6]',
                     title: t.step2Title,
                     desc: t.step2Desc,
                     cta: t.step2Cta,
@@ -286,7 +286,7 @@ export function AdminDashboardPage() {
                   },
                   {
                     step: t.step3,
-                    badgeClass: 'bg-[#E8E1FE] text-[#2B1D6B]',
+                    badgeClass: 'bg-[#FFF3E6] text-[#C2590A] ring-1 ring-[#FCD9B6]',
                     title: t.step3Title,
                     desc: t.step3Desc,
                     cta: t.step3Cta,
@@ -305,8 +305,8 @@ export function AdminDashboardPage() {
                       >
                         {card.step}
                       </span>
-                      <h2 className="text-lg font-extrabold text-[#141417]">{card.title}</h2>
-                      <p className="text-[14.5px] font-medium leading-relaxed text-[#3F3F49]">
+                      <h2 className="text-lg font-extrabold text-[#0B192C]">{card.title}</h2>
+                      <p className="text-[14.5px] font-medium leading-relaxed text-[#475569]">
                         {card.desc}
                       </p>
                     </div>
@@ -325,10 +325,10 @@ export function AdminDashboardPage() {
                 <section className="wt-card p-6">
                   <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                      <h2 className="text-xl font-extrabold text-[#141417]">
+                      <h2 className="text-xl font-extrabold text-[#0B192C]">
                         {t.teamsHeading} ({data.teamSummaries.length})
                       </h2>
-                      <p className="text-sm font-medium text-[#4A4A55]">{t.clickAnyTeamHint}</p>
+                      <p className="text-sm font-medium text-[#52657A]">{t.clickAnyTeamHint}</p>
                     </div>
                     <Link to="/admin/teams" className="wt-btn-lavender px-4 py-2 text-sm">
                       <Plus className="h-4 w-4" />
@@ -338,7 +338,7 @@ export function AdminDashboardPage() {
 
                   <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="relative">
-                      <Search className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-[#4A4A55]" />
+                      <Search className="pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-[#52657A]" />
                       <input
                         type="text"
                         value={search}
@@ -375,12 +375,12 @@ export function AdminDashboardPage() {
                           <SpotlightCard
                             key={team.teamId}
                             style={{ animationDelay: `${Math.min(idx * 55, 330)}ms` }}
-                            className="wt-stagger-item wt-card-interactive border-2 border-[#E4E4EE] bg-[#FAFAFC] p-5"
+                            className="wt-stagger-item wt-card-interactive border-2 border-[#DCE7F3] bg-[#F8FBFE] p-5"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div>
                                 <span className="wt-pill-lavender">{team.departmentName}</span>
-                                <h3 className="mt-2 text-lg font-extrabold text-[#141417]">
+                                <h3 className="mt-2 text-lg font-extrabold text-[#0B192C]">
                                   {team.teamName}
                                 </h3>
                               </div>
@@ -388,7 +388,7 @@ export function AdminDashboardPage() {
                                 className={`shrink-0 rounded-full px-3 py-1 text-xs font-extrabold ${
                                   isMarked
                                     ? 'bg-emerald-100 text-emerald-900'
-                                    : 'bg-[#E6E6EF] text-[#3F3F49]'
+                                    : 'bg-[#E8F0F8] text-[#475569]'
                                 }`}
                               >
                                 {isMarked ? t.markedBadge : t.notMarkedBadge}
@@ -478,13 +478,13 @@ export function AdminDashboardPage() {
               <div className="space-y-6 xl:col-span-4">
                 <section className="wt-card space-y-4 p-6">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-xl font-extrabold text-[#141417]">
+                    <h2 className="text-xl font-extrabold text-[#0B192C]">
                       {formatMonthYearLocalized(date, lang)}
                     </h2>
                     <button
                       type="button"
                       onClick={() => setDate(data.serverToday)}
-                      className="rounded-full bg-[#E8F4FA] px-3.5 py-1.5 text-xs font-extrabold text-[#025B87] transition-all hover:bg-[#D2EBF8] active:scale-95"
+                      className="rounded-full bg-[#E8F4FA] px-3.5 py-1.5 text-xs font-extrabold text-[#025B87] ring-1 ring-[#C5E3F6] transition-all hover:bg-[#D2EBF8] active:scale-95"
                     >
                       {t.todayBtn}
                     </button>
@@ -517,13 +517,13 @@ export function AdminDashboardPage() {
                         onClick={() => setDate(wd.iso)}
                         className={`flex min-h-[52px] flex-col items-center justify-center rounded-xl py-1.5 transition-all duration-150 active:scale-95 sm:min-h-[58px] sm:rounded-2xl sm:py-2 ${
                           wd.isSelected
-                            ? 'wt-pop-spring bg-[#141417] text-white shadow-md'
-                            : 'bg-[#F6F6FA] text-[#141417] hover:-translate-y-0.5 hover:bg-[#E8F4FA]'
+                            ? 'wt-pop-spring bg-gradient-to-b from-[#0B192C] to-[#025B87] text-white shadow-md'
+                            : 'bg-[#F4F7FB] text-[#0B192C] hover:-translate-y-0.5 hover:bg-[#E8F4FA]'
                         }`}
                       >
                         <span
                           className={`text-[10.5px] font-bold sm:text-xs ${
-                            wd.isSelected ? 'text-[#FDBA74]' : 'text-[#4A4A55]'
+                            wd.isSelected ? 'text-[#FDBA74]' : 'text-[#52657A]'
                           }`}
                         >
                           {wd.label}
@@ -535,7 +535,7 @@ export function AdminDashboardPage() {
                     ))}
                   </div>
 
-                  <div className="flex flex-col gap-2.5 border-t border-black/10 pt-3">
+                  <div className="flex flex-col gap-2.5 border-t border-[#E2EAF4] pt-3">
                     <label htmlFor="dash-pick-date" className="wt-label mb-0">
                       {t.jumpToDate}
                     </label>
@@ -562,7 +562,7 @@ export function AdminDashboardPage() {
                 {/* Live Updates Feed */}
                 <section className="wt-card space-y-4 p-6">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-lg font-extrabold text-[#141417]">{t.recentUpdates}</h2>
+                    <h2 className="text-lg font-extrabold text-[#0B192C]">{t.recentUpdates}</h2>
                     <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-900">
                       <LiveWaveBars colorClass="bg-emerald-600" />
                       {t.liveBadge}
@@ -580,11 +580,11 @@ export function AdminDashboardPage() {
                           className={`wt-stagger-item rounded-[18px] p-3.5 transition-all duration-150 hover:-translate-y-0.5 ${
                             idx === 0
                               ? 'border-2 border-[#B6DEF2] bg-[#F2F9FD]'
-                              : 'border border-black/[0.08] bg-[#FAFAFC]'
+                              : 'border border-[#E2EAF4] bg-[#F8FBFE]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <p className="truncate text-[15px] font-extrabold text-[#141417]">
+                            <p className="truncate text-[15px] font-extrabold text-[#0B192C]">
                               {item.teamName}
                             </p>
                             <div className="flex items-center gap-1.5">

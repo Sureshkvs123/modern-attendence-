@@ -66,9 +66,15 @@ export function AdminLayout({
   const displayName = localizeBuiltInName(user?.fullName, t);
   const avatarInitial = displayName.trim().charAt(0).toUpperCase() || 'A';
 
-  // Clear, full-label dark obsidian sidebar — full container scrolls cleanly on tight screens / Large A+
+  // Executive Deep Ocean Navy sidebar with subtle top-ocean / bottom-warm accent trim
   const sidebarBody = (
-    <div className="flex h-full flex-col overflow-y-auto overscroll-contain rounded-[28px] bg-[#141417] text-white shadow-rail">
+    <div className="relative flex h-full flex-col overflow-y-auto overscroll-contain rounded-[28px] border border-white/[0.08] bg-gradient-to-b from-[#0B192C] via-[#0D213B] to-[#081526] text-white shadow-rail">
+      {/* Subtle 2px Brand Ocean -> Orange top accent bar */}
+      <div
+        aria-hidden="true"
+        className="h-1 w-full shrink-0 rounded-t-[28px] bg-gradient-to-r from-[#0273A8] via-[#38BDF8] to-[#F58220]"
+      />
+
       <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-white/10 px-5">
         <NavLink to="/admin/dashboard" onClick={() => setMobileOpen(false)}>
           <WorkTrackLogo variant="dark" />
@@ -83,7 +89,7 @@ export function AdminLayout({
         </button>
       </div>
 
-      <nav className="shrink-0 space-y-1 px-3.5 py-3" aria-label="Admin navigation">
+      <nav className="shrink-0 space-y-1 px-3.5 py-3.5" aria-label="Admin navigation">
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -94,16 +100,28 @@ export function AdminLayout({
               className={({ isActive }) =>
                 `group flex min-h-[44px] items-center gap-3 rounded-2xl px-3.5 py-2 text-[14.5px] font-bold transition-all duration-200 ${
                   isActive
-                    ? 'wt-nav-active translate-x-1 bg-[#DCD3FD] text-[#141417]'
-                    : 'text-zinc-200 hover:translate-x-1 hover:bg-white/[0.09] hover:text-white'
+                    ? 'wt-nav-active translate-x-1 bg-gradient-to-r from-[#0273A8] to-[#0284C7] text-white ring-1 ring-[#38BDF8]/40'
+                    : 'text-slate-300 hover:translate-x-1 hover:bg-white/[0.08] hover:text-white'
                 }`
               }
             >
-              <Icon
-                className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110"
-                strokeWidth={2.2}
-              />
-              <span className="truncate">{item.label}</span>
+              {({ isActive }) => (
+                <>
+                  <Icon
+                    className={`h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110 ${
+                      isActive ? 'text-white' : 'text-[#7DD3FC]/85 group-hover:text-[#FDBA74]'
+                    }`}
+                    strokeWidth={2.2}
+                  />
+                  <span className="truncate">{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="ml-auto h-2 w-2 shrink-0 rounded-full bg-[#FDBA74] shadow-[0_0_8px_#F58220]"
+                    />
+                  )}
+                </>
+              )}
             </NavLink>
           );
         })}
@@ -117,13 +135,13 @@ export function AdminLayout({
           <MotionToggle variant="dark" />
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-3.5 py-2">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCD3FD] text-sm font-extrabold text-[#141417]">
+        <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.06] px-3.5 py-2">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0273A8] to-[#F58220] text-sm font-extrabold text-white shadow-sm">
             {avatarInitial}
           </div>
           <div className="min-w-0">
             <p className="truncate text-[13.5px] font-bold text-white">{displayName}</p>
-            <p className="truncate text-xs font-medium text-zinc-300">{t.adminAccount}</p>
+            <p className="truncate text-xs font-medium text-slate-300">{t.adminAccount}</p>
           </div>
         </div>
 
@@ -133,7 +151,7 @@ export function AdminLayout({
           className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl px-4 py-2 text-[14px] font-bold transition-colors ${
             authRequired
               ? 'border border-red-400/30 bg-red-500/15 text-red-200 hover:bg-red-500/25 hover:text-white'
-              : 'border border-white/15 bg-white/10 text-[#DCD3FD] hover:bg-white/20 hover:text-white'
+              : 'border border-[#38BDF8]/25 bg-white/[0.08] text-[#BAE6FD] hover:bg-[#0273A8]/35 hover:text-white'
           }`}
         >
           {authRequired ? (
@@ -153,9 +171,9 @@ export function AdminLayout({
   );
 
   return (
-    <div className="relative min-h-screen bg-[#F2F3F7]">
+    <div className="relative min-h-screen bg-[#F4F7FB]">
       <Ambient3DBackdrop />
-      {/* Fixed Floating Obsidian Sidebar with Clear Text Labels (Desktop) */}
+      {/* Fixed Floating Executive Navy Sidebar (Desktop) */}
       <aside className="fixed bottom-4 left-4 top-4 z-40 hidden w-[264px] lg:block">
         {sidebarBody}
       </aside>
@@ -164,7 +182,7 @@ export function AdminLayout({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="fixed inset-0 bg-[#141417]/60 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#071426]/60 backdrop-blur-[2px]"
             onClick={() => setMobileOpen(false)}
           />
           <aside className="fixed inset-y-3 left-3 w-[284px] max-w-[88vw]">
@@ -175,21 +193,24 @@ export function AdminLayout({
 
       {/* Main Content */}
       <div className="relative z-10 flex min-h-screen flex-col lg:pl-[288px]">
-        {/* Mobile Top Header — matches the sleek dark obsidian Laptop sidebar */}
+        {/* Mobile Top Header — matching Executive Ocean Navy chrome */}
         <div className="sticky top-0 z-30 px-3 pt-3 lg:hidden">
-          <div className="flex items-center justify-between rounded-[22px] bg-[#141417] px-4 py-2.5 text-white shadow-rail">
-            <NavLink to="/admin/dashboard" className="min-w-0">
-              <WorkTrackLogo variant="dark" />
-            </NavLink>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full bg-[#DCD3FD] px-4 py-1.5 text-xs font-extrabold text-[#141417] shadow-sm active:scale-95"
-              aria-label="Open menu"
-            >
-              <Menu className="h-4 w-4" strokeWidth={2.4} />
-              <span>{t.menu}</span>
-            </button>
+          <div className="overflow-hidden rounded-[22px] border border-white/10 bg-gradient-to-r from-[#0B192C] via-[#0E2440] to-[#0B192C] text-white shadow-rail">
+            <div className="h-[3px] w-full bg-gradient-to-r from-[#0273A8] via-[#38BDF8] to-[#F58220]" />
+            <div className="flex items-center justify-between px-4 py-2.5">
+              <NavLink to="/admin/dashboard" className="min-w-0">
+                <WorkTrackLogo variant="dark" />
+              </NavLink>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#0273A8] to-[#0284C7] px-4 py-1.5 text-xs font-extrabold text-white shadow-sm ring-1 ring-white/20 active:scale-95"
+                aria-label="Open menu"
+              >
+                <Menu className="h-4 w-4" strokeWidth={2.4} />
+                <span>{t.menu}</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -197,11 +218,11 @@ export function AdminLayout({
         {!hideHeader && (
           <header className="mx-auto flex w-full max-w-[1380px] flex-wrap items-center justify-between gap-4 px-4 pt-6 sm:px-6 lg:px-7">
             <div className="min-w-0">
-              <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-[#141417] sm:text-[28px]">
+              <h1 className="text-2xl font-extrabold tracking-[-0.02em] text-[#0B192C] sm:text-[28px]">
                 {title}
               </h1>
               {subtitle && (
-                <p className="mt-1 text-[15px] font-medium text-[#3F3F49]">{subtitle}</p>
+                <p className="mt-1 text-[15px] font-medium text-[#475569]">{subtitle}</p>
               )}
             </div>
             {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}

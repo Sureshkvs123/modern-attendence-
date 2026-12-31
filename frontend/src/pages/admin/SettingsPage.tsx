@@ -270,20 +270,20 @@ export function SettingsPage() {
             {/* Permanent Data Storage & Excel Backup Card */}
             {storage && (
               <section className="wt-card space-y-5 p-6">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/[0.06] pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2EAF4] pb-4">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0273A8] to-[#0B2545] text-white shadow-sm">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0273A8] to-[#0B192C] text-white shadow-sm">
                       <Database className="h-5 w-5" />
                     </span>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-lg font-extrabold text-[#141417]">{t.storageTitle}</h2>
+                        <h2 className="text-lg font-extrabold text-[#0B192C]">{t.storageTitle}</h2>
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-900">
                           <span className="h-2 w-2 rounded-full bg-emerald-600" />
                           {t.storageActiveBadge}
                         </span>
                       </div>
-                      <p className="mt-1 max-w-3xl text-[13.5px] font-medium leading-relaxed text-[#4A4A55]">
+                      <p className="mt-1 max-w-3xl text-[13.5px] font-medium leading-relaxed text-[#475569]">
                         {t.storageSubtitle}
                       </p>
                     </div>
@@ -422,9 +422,9 @@ export function SettingsPage() {
                 </div>
 
                 {/* Automatic Daily Backups Saved on Disk */}
-                <div className="rounded-2xl border border-black/[0.07] bg-[#FAFAFC] p-4">
+                <div className="rounded-2xl border border-[#DCE7F3] bg-[#F7FAFE] p-4">
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-extrabold text-[#141417]">
+                    <h3 className="text-sm font-extrabold text-[#0B192C]">
                       {t.storageRecentBackupsTitle}
                     </h3>
                     <span className="wt-pill-dark tabular-nums">{storage.backups.length}</span>
@@ -433,7 +433,7 @@ export function SettingsPage() {
                   {storage.backups.length === 0 ? (
                     <p className="text-xs font-medium text-[#64748B]">{t.storageNoBackupsYet}</p>
                   ) : (
-                    <div className="max-h-56 divide-y divide-black/[0.06] overflow-y-auto rounded-xl border border-black/[0.06] bg-white">
+                    <div className="max-h-56 divide-y divide-[#EEF3F8] overflow-y-auto rounded-xl border border-[#DCE7F3] bg-white">
                       {storage.backups.slice(0, 12).map((b) => {
                         const badgeText =
                           b.kind === 'daily'
@@ -460,7 +460,7 @@ export function SettingsPage() {
                                 >
                                   {badgeText}
                                 </span>
-                                <code className="truncate font-mono text-xs font-bold text-[#141417]">
+                                <code className="truncate font-mono text-xs font-bold text-[#0B192C]">
                                   {b.fileName}
                                 </code>
                               </div>
@@ -474,7 +474,7 @@ export function SettingsPage() {
                               type="button"
                               disabled={Boolean(restoringKey)}
                               onClick={() => void handleRestoreFromDisk(b.fileName)}
-                              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-[#CFCFD9] bg-white px-3.5 py-1 text-xs font-extrabold text-[#141417] transition-all hover:bg-[#E8F4FA] disabled:opacity-50"
+                              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-[#CBD7E6] bg-white px-3.5 py-1 text-xs font-extrabold text-[#0B192C] transition-all hover:border-[#0273A8]/50 hover:bg-[#EAF5FC] disabled:opacity-50"
                             >
                               <RotateCcw className="h-3.5 w-3.5 text-[#0273A8]" />
                               {restoringKey === b.fileName
@@ -492,15 +492,15 @@ export function SettingsPage() {
 
             {/* Common Username & Password Card (Admin & Team Head Login) */}
             <form onSubmit={handleSaveCredentials} autoComplete="off" className="wt-card space-y-5 p-6">
-              <div className="flex items-center gap-3 border-b border-black/[0.06] pb-4">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#E8F4FA] text-[#025B87]">
+              <div className="flex items-center gap-3 border-b border-[#E2EAF4] pb-4">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#E8F4FA] text-[#025B87] ring-1 ring-[#C5E3F6]">
                   <KeyRound className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="text-base font-extrabold text-[#141417]">
+                  <h2 className="text-base font-extrabold text-[#0B192C]">
                     {t.loginCredentialsTitle}
                   </h2>
-                  <p className="text-xs font-medium text-[#4A4A55]">{t.loginCredentialsDesc}</p>
+                  <p className="text-xs font-medium text-[#52657A]">{t.loginCredentialsDesc}</p>
                 </div>
               </div>
 
@@ -541,7 +541,7 @@ export function SettingsPage() {
                     <button
                       type="button"
                       onClick={() => setShowNewPassword((v) => !v)}
-                      className="absolute right-2.5 top-2 inline-flex min-h-[34px] items-center gap-1 rounded-xl bg-[#F2F3F7] px-2.5 text-xs font-bold text-[#141417] hover:bg-[#E4E4EE]"
+                      className="absolute right-2.5 top-2 inline-flex min-h-[34px] items-center gap-1 rounded-xl bg-[#EEF4FA] px-2.5 text-xs font-bold text-[#0B192C] hover:bg-[#DCEAF6]"
                     >
                       {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       {showNewPassword ? t.hideBtn : t.showBtn}
@@ -568,13 +568,13 @@ export function SettingsPage() {
 
             {/* Site Defaults Form */}
             <form onSubmit={handleSaveSettings} className="wt-card space-y-5 p-6">
-              <div className="flex items-center gap-3 border-b border-black/[0.06] pb-4">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#141417] text-[#DCD3FD]">
+              <div className="flex items-center gap-3 border-b border-[#E2EAF4] pb-4">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0B192C] text-[#FDBA74]">
                   <ShieldCheck className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="text-base font-bold text-[#141417]">{t.siteDefaultsTitle}</h2>
-                  <p className="text-xs font-medium text-[#4A4A55]">{t.siteDefaultsDesc}</p>
+                  <h2 className="text-base font-bold text-[#0B192C]">{t.siteDefaultsTitle}</h2>
+                  <p className="text-xs font-medium text-[#52657A]">{t.siteDefaultsDesc}</p>
                 </div>
               </div>
 
@@ -609,7 +609,7 @@ export function SettingsPage() {
                 </div>
               </div>
 
-              <div className="rounded-[20px] border border-black/[0.06] bg-[#FAFAFC] p-4 sm:max-w-md">
+              <div className="rounded-[20px] border border-[#DCE7F3] bg-[#F7FAFE] p-4 sm:max-w-md">
                 <label htmlFor="default-day-value" className="wt-label">
                   {t.defaultDayTypeLabel}
                 </label>

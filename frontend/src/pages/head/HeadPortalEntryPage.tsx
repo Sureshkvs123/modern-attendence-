@@ -48,7 +48,7 @@ export function HeadPortalEntryPage() {
   }, [authRequired, enterPortal, headId, loading, navigate]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F2F3F7] p-6">
+    <div className="flex min-h-screen items-center justify-center bg-[#F4F7FB] p-6">
       <div className="w-full max-w-md space-y-4">
         {error ? (
           <ErrorBanner message={error} onRetry={() => navigate('/switch', { replace: true })} />

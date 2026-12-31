@@ -1,105 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="WorkTrack 3D Animated Hero Banner">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="WorkTrack Modern Ocean Blue and Warm Orange 3D Animated Banner">
   <defs>
-    <!-- Canvas & Glass Gradients -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050914"/>
-      <stop offset="50%" stop-color="#0B152C"/>
-      <stop offset="100%" stop-color="#0D1E3D"/>
+    <!-- Crisp Executive White & Cool Slate Canvas -->
+    <linearGradient id="bgLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#F4F9FE"/>
+      <stop offset="100%" stop-color="#EBF4FC"/>
     </linearGradient>
 
-    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#F58220" stop-opacity="0.60"/>
+    <linearGradient id="topBrandBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B192C"/>
+      <stop offset="38%" stop-color="#0273A8"/>
+      <stop offset="68%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F58220"/>
     </linearGradient>
 
-    <radialGradient id="blueAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.38"/>
-      <stop offset="55%" stop-color="#0071B9" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#0071B9" stop-opacity="0"/>
+    <linearGradient id="frameRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8D8EE"/>
+      <stop offset="52%" stop-color="#CBDCEB"/>
+      <stop offset="100%" stop-color="#F8CFA8"/>
+    </linearGradient>
+
+    <radialGradient id="oceanAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#0273A8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0273A8" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="orangeAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F58220" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#EA580C" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="indigoAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    <radialGradient id="warmAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F58220" stop-opacity="0.20"/>
+      <stop offset="55%" stop-color="#FB923C" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#F58220" stop-opacity="0"/>
     </radialGradient>
 
     <linearGradient id="brandTrack" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="52%" stop-color="#7DD3FC"/>
-      <stop offset="100%" stop-color="#FB923C"/>
+      <stop offset="0%" stop-color="#0273A8"/>
+      <stop offset="54%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#F58220"/>
     </linearGradient>
 
     <linearGradient id="horizonLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#38BDF8" stop-opacity="0.45"/>
-      <stop offset="68%" stop-color="#818CF8" stop-opacity="0.40"/>
-      <stop offset="88%" stop-color="#F58220" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#0273A8" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#0273A8" stop-opacity="0.28"/>
+      <stop offset="72%" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="90%" stop-color="#F58220" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#F58220" stop-opacity="0"/>
     </linearGradient>
 
     <linearGradient id="gridFade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="0%" stop-color="#0273A8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0273A8" stop-opacity="0.20"/>
     </linearGradient>
 
     <linearGradient id="medallionRim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="0%" stop-color="#0273A8"/>
+      <stop offset="50%" stop-color="#E0F2FE"/>
       <stop offset="100%" stop-color="#F58220"/>
     </linearGradient>
 
     <linearGradient id="medallionEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0369A1"/>
-      <stop offset="50%" stop-color="#CBD5E1"/>
-      <stop offset="100%" stop-color="#C2410C"/>
+      <stop offset="0%" stop-color="#025B87"/>
+      <stop offset="50%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#D96B0F"/>
     </linearGradient>
 
     <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
       <stop offset="44%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.72"/>
       <stop offset="56%" stop-color="#FFFFFF" stop-opacity="0"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
 
-    <linearGradient id="pillGlass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.03"/>
-    </linearGradient>
-
-    <linearGradient id="chipGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E293B" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.88"/>
-    </linearGradient>
-
     <linearGradient id="cubeTop" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.58"/>
     </linearGradient>
     <linearGradient id="cubeLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.06"/>
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0273A8" stop-opacity="0.08"/>
     </linearGradient>
     <linearGradient id="cubeRight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F58220" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="#F58220" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FDBA74" stop-opacity="0.08"/>
     </linearGradient>
 
     <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.65"/>
-      <stop offset="65%" stop-color="#020617" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#0B192C" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#0273A8" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0273A8" stop-opacity="0"/>
     </radialGradient>
 
-    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
+    <filter id="softGlow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -107,7 +99,11 @@
     </filter>
 
     <filter id="cardShadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#020617" flood-opacity="0.65"/>
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0B192C" flood-opacity="0.16"/>
+    </filter>
+
+    <filter id="chipShadow" x="-25%" y="-25%" width="150%" height="165%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B192C" flood-opacity="0.11"/>
     </filter>
 
     <clipPath id="frameClip">
@@ -123,33 +119,33 @@
     <path id="orbitOrangePath" d="M 1086,184 A 156,56 0 1,0 774,184 A 156,56 0 1,0 1086,184"/>
 
     <style><![CDATA[
-      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 800; letter-spacing: -1.6px; }
-      .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 400; }
-      .pill { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 600; letter-spacing: 0.2px; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 600; letter-spacing: 1.1px; }
+      .title { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 800; letter-spacing: -1.8px; }
+      .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 500; }
+      .pill { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-weight: 700; letter-spacing: 0.1px; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; letter-spacing: 1.0px; }
 
       @keyframes floatMain {
         0%, 100% { transform: translateY(0px); }
         50% { transform: translateY(-13px); }
       }
       @keyframes shadowPulse {
-        0%, 100% { transform: scale(1); opacity: 0.88; }
-        50% { transform: scale(0.84); opacity: 0.48; }
+        0%, 100% { transform: scale(1); opacity: 0.90; }
+        50% { transform: scale(0.82); opacity: 0.45; }
       }
       @keyframes bobUp {
         0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-9px); }
+        50% { transform: translateY(-8px); }
       }
       @keyframes bobDown {
         0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(9px); }
+        50% { transform: translateY(8px); }
       }
       @keyframes sheenMove {
         0%, 60% { transform: translateX(-230px); }
         100% { transform: translateX(230px); }
       }
       @keyframes auraBreath {
-        0%, 100% { opacity: 0.82; }
+        0%, 100% { opacity: 0.80; }
         50% { opacity: 1; }
       }
       @keyframes dashFlow {
@@ -173,132 +169,120 @@
 
   <!-- Clipped Canvas Container -->
   <g clip-path="url(#frameClip)">
-    <!-- Base Midnight Canvas -->
-    <rect x="0" y="0" width="1200" height="380" fill="url(#bgGrad)"/>
+    <!-- Luminous Crisp White & Slate Canvas -->
+    <rect x="0" y="0" width="1200" height="380" fill="url(#bgLight)"/>
 
-    <!-- Ambient Depth Auras -->
-    <ellipse class="aura" cx="935" cy="175" rx="340" ry="220" fill="url(#blueAura)"/>
-    <ellipse class="aura" cx="1010" cy="245" rx="250" ry="170" fill="url(#orangeAura)"/>
-    <ellipse cx="220" cy="340" rx="320" ry="190" fill="url(#indigoAura)"/>
+    <!-- Top Brand Ocean -> Orange Accent Trim -->
+    <rect x="0" y="0" width="1200" height="5" fill="url(#topBrandBar)"/>
 
-    <!-- Subtle Star / Dust Field -->
-    <g fill="#E2E8F0" opacity="0.35">
-      <circle cx="88" cy="54" r="1.2"/>
-      <circle cx="290" cy="42" r="1"/>
-      <circle cx="485" cy="64" r="1.4"/>
-      <circle cx="628" cy="48" r="1.1"/>
-      <circle cx="842" cy="34" r="1.3"/>
-      <circle cx="1088" cy="56" r="1.5"/>
-      <circle cx="1152" cy="175" r="1.2"/>
-      <circle cx="696" cy="212" r="1"/>
-      <circle cx="578" cy="248" r="1.3"/>
-    </g>
+    <!-- Ambient Volumetric Brand Auras -->
+    <ellipse class="aura" cx="930" cy="165" rx="340" ry="215" fill="url(#oceanAura)"/>
+    <ellipse class="aura" cx="1025" cy="255" rx="250" ry="165" fill="url(#warmAura)"/>
+    <ellipse cx="160" cy="345" rx="280" ry="150" fill="url(#oceanAura)" opacity="0.55"/>
 
-    <!-- 3D Isometric Perspective Floor Grid -->
-    <g opacity="0.72">
-      <!-- Horizon Glow -->
-      <line x1="0" y1="278" x2="1200" y2="278" stroke="url(#horizonLine)" stroke-width="1.5"/>
-      <!-- Perspective Depth Rays -->
+    <!-- Crisp 3D Isometric Perspective Architectural Grid Floor -->
+    <g opacity="0.88">
+      <line x1="0" y1="280" x2="1200" y2="280" stroke="url(#horizonLine)" stroke-width="1.5"/>
       <g stroke="url(#gridFade)" stroke-width="1">
-        <line x1="600" y1="278" x2="600" y2="380"/>
-        <line x1="510" y1="278" x2="360" y2="380"/>
-        <line x1="420" y1="278" x2="130" y2="380"/>
-        <line x1="330" y1="278" x2="-90" y2="380"/>
-        <line x1="240" y1="278" x2="-260" y2="380"/>
-        <line x1="690" y1="278" x2="840" y2="380"/>
-        <line x1="780" y1="278" x2="1070" y2="380"/>
-        <line x1="870" y1="278" x2="1290" y2="380"/>
-        <line x1="960" y1="278" x2="1460" y2="380"/>
+        <line x1="600" y1="280" x2="600" y2="380"/>
+        <line x1="510" y1="280" x2="360" y2="380"/>
+        <line x1="420" y1="280" x2="130" y2="380"/>
+        <line x1="330" y1="280" x2="-90" y2="380"/>
+        <line x1="240" y1="280" x2="-260" y2="380"/>
+        <line x1="690" y1="280" x2="840" y2="380"/>
+        <line x1="780" y1="280" x2="1070" y2="380"/>
+        <line x1="870" y1="280" x2="1290" y2="380"/>
+        <line x1="960" y1="280" x2="1460" y2="380"/>
       </g>
       <!-- Animated Horizontal Depth Wave Lines -->
-      <g stroke="#38BDF8" stroke-width="1" fill="none">
-        <line x1="0" y1="290" x2="1200" y2="290" opacity="0.16">
-          <animate attributeName="y1" values="280;380" dur="5s" repeatCount="indefinite"/>
-          <animate attributeName="y2" values="280;380" dur="5s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.05;0.24;0.04" dur="5s" repeatCount="indefinite"/>
+      <g stroke="#0273A8" stroke-width="1" fill="none">
+        <line x1="0" y1="292" x2="1200" y2="292" opacity="0.12">
+          <animate attributeName="y1" values="282;380" dur="5.2s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="282;380" dur="5.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.04;0.20;0.03" dur="5.2s" repeatCount="indefinite"/>
         </line>
-        <line x1="0" y1="315" x2="1200" y2="315" opacity="0.18">
-          <animate attributeName="y1" values="280;380" begin="-1.65s" dur="5s" repeatCount="indefinite"/>
-          <animate attributeName="y2" values="280;380" begin="-1.65s" dur="5s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.05;0.24;0.04" begin="-1.65s" dur="5s" repeatCount="indefinite"/>
+        <line x1="0" y1="318" x2="1200" y2="318" opacity="0.14">
+          <animate attributeName="y1" values="282;380" begin="-1.7s" dur="5.2s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="282;380" begin="-1.7s" dur="5.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.04;0.20;0.03" begin="-1.7s" dur="5.2s" repeatCount="indefinite"/>
         </line>
-        <line x1="0" y1="348" x2="1200" y2="348" opacity="0.20">
-          <animate attributeName="y1" values="280;380" begin="-3.3s" dur="5s" repeatCount="indefinite"/>
-          <animate attributeName="y2" values="280;380" begin="-3.3s" dur="5s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.05;0.24;0.04" begin="-3.3s" dur="5s" repeatCount="indefinite"/>
+        <line x1="0" y1="348" x2="1200" y2="348" opacity="0.16">
+          <animate attributeName="y1" values="282;380" begin="-3.4s" dur="5.2s" repeatCount="indefinite"/>
+          <animate attributeName="y2" values="282;380" begin="-3.4s" dur="5.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.04;0.20;0.03" begin="-3.4s" dur="5.2s" repeatCount="indefinite"/>
         </line>
       </g>
     </g>
 
-    <!-- Floating 3D Isometric Glass Prisms (Background Parallax Layer) -->
+    <!-- Floating 3D Isometric Glass Cubes (Parallax Depth Layer) -->
     <g transform="translate(626, 132)">
       <g class="prism-a">
-        <polygon points="0,-18 18,-8 0,2 -18,-8" fill="url(#cubeTop)" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="0.9"/>
-        <polygon points="-18,-8 0,2 0,22 -18,12" fill="url(#cubeLeft)" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="0.8"/>
-        <polygon points="18,-8 0,2 0,22 18,12" fill="url(#cubeRight)" stroke="#F58220" stroke-opacity="0.30" stroke-width="0.8"/>
+        <polygon points="0,-18 18,-8 0,2 -18,-8" fill="url(#cubeTop)" stroke="#0273A8" stroke-opacity="0.45" stroke-width="0.9"/>
+        <polygon points="-18,-8 0,2 0,22 -18,12" fill="url(#cubeLeft)" stroke="#0273A8" stroke-opacity="0.28" stroke-width="0.8"/>
+        <polygon points="18,-8 0,2 0,22 18,12" fill="url(#cubeRight)" stroke="#F58220" stroke-opacity="0.34" stroke-width="0.8"/>
       </g>
     </g>
 
     <g transform="translate(1134, 96)">
       <g class="prism-b">
-        <polygon points="0,-14 14,-6 0,2 -14,-6" fill="url(#cubeTop)" stroke="#FB923C" stroke-opacity="0.50" stroke-width="0.9"/>
-        <polygon points="-14,-6 0,2 0,18 -14,10" fill="url(#cubeLeft)" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="0.8"/>
-        <polygon points="14,-6 0,2 0,18 14,10" fill="url(#cubeRight)" stroke="#F58220" stroke-opacity="0.35" stroke-width="0.8"/>
+        <polygon points="0,-14 14,-6 0,2 -14,-6" fill="url(#cubeTop)" stroke="#F58220" stroke-opacity="0.48" stroke-width="0.9"/>
+        <polygon points="-14,-6 0,2 0,18 -14,10" fill="url(#cubeLeft)" stroke="#0273A8" stroke-opacity="0.28" stroke-width="0.8"/>
+        <polygon points="14,-6 0,2 0,18 14,10" fill="url(#cubeRight)" stroke="#F58220" stroke-opacity="0.36" stroke-width="0.8"/>
       </g>
     </g>
 
     <g transform="translate(722, 296)">
       <g class="prism-c">
-        <polygon points="0,-11 11,-5 0,1 -11,-5" fill="url(#cubeTop)" stroke="#38BDF8" stroke-opacity="0.40" stroke-width="0.8"/>
-        <polygon points="-11,-5 0,1 0,14 -11,8" fill="url(#cubeLeft)" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="0.7"/>
-        <polygon points="11,-5 0,1 0,14 11,8" fill="url(#cubeRight)" stroke="#F58220" stroke-opacity="0.28" stroke-width="0.7"/>
+        <polygon points="0,-11 11,-5 0,1 -11,-5" fill="url(#cubeTop)" stroke="#0273A8" stroke-opacity="0.40" stroke-width="0.8"/>
+        <polygon points="-11,-5 0,1 0,14 -11,8" fill="url(#cubeLeft)" stroke="#0273A8" stroke-opacity="0.24" stroke-width="0.7"/>
+        <polygon points="11,-5 0,1 0,14 11,8" fill="url(#cubeRight)" stroke="#F58220" stroke-opacity="0.30" stroke-width="0.7"/>
       </g>
     </g>
 
-    <!-- LEFT SECTION: Executive Typography & Feature Pills -->
+    <!-- LEFT SECTION: Executive Typography & Brand Feature Pills -->
     <g transform="translate(58, 56)">
-      <!-- Live Status Badge -->
-      <rect x="0" y="0" width="286" height="32" rx="16" fill="url(#pillGlass)" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1"/>
-      <circle cx="20" cy="16" r="4.5" fill="#10B981" filter="url(#softGlow)"/>
-      <circle cx="20" cy="16" r="4.5" fill="none" stroke="#34D399" stroke-width="1.4">
+      <!-- Live Status Capsule -->
+      <rect x="0" y="0" width="292" height="32" rx="16" fill="#FFFFFF" stroke="#B8D8EE" stroke-width="1.2" filter="url(#chipShadow)"/>
+      <circle cx="20" cy="16" r="4.5" fill="#059669"/>
+      <circle cx="20" cy="16" r="4.5" fill="none" stroke="#10B981" stroke-width="1.4">
         <animate attributeName="r" values="4.5;11;11" dur="2.2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.9;0;0" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.85;0;0" dur="2.2s" repeatCount="indefinite"/>
       </circle>
-      <text x="34" y="20.5" class="mono" font-size="11" fill="#E2E8F0">REAL-TIME ATTENDANCE SUITE</text>
+      <text x="34" y="20.5" class="mono" font-size="10.8" fill="#025B87">REAL-TIME ATTENDANCE SUITE</text>
 
-      <!-- 3D Extruded Wordmark -->
-      <text x="2" y="106" class="title" font-size="68" fill="#020617" opacity="0.65">WorkTrack</text>
+      <!-- 3D Extruded Wordmark (Deep Ocean Navy + Ocean-to-Orange Brand Track) -->
+      <text x="2" y="106" class="title" font-size="68" fill="#CBDCEB" opacity="0.75">WorkTrack</text>
       <text x="0" y="102" class="title" font-size="68">
-        <tspan fill="#FFFFFF">Work</tspan><tspan fill="url(#brandTrack)">Track</tspan>
+        <tspan fill="#0B192C">Work</tspan><tspan fill="url(#brandTrack)">Track</tspan>
       </text>
 
       <!-- Accent Underbar -->
-      <rect x="2" y="118" width="96" height="4" rx="2" fill="url(#brandTrack)"/>
+      <rect x="2" y="118" width="104" height="4.5" rx="2.25" fill="url(#brandTrack)"/>
 
-      <!-- Tagline -->
-      <text x="0" y="156" class="sub" font-size="16.5" fill="#CBD5E1">
+      <!-- Executive Tagline -->
+      <text x="0" y="156" class="sub" font-size="16.5" fill="#1E324A">
         Zero-friction 1-tap attendance for Team Heads &amp; Admins —
       </text>
-      <text x="0" y="182" class="sub" font-size="16.5" fill="#94A3B8">
+      <text x="0" y="182" class="sub" font-size="16.5" fill="#475569">
         live SSE sync, 5 Indian languages, SQLite &amp; Excel backups, and 2x PNG reports.
       </text>
 
-      <!-- 3 Sleek Feature Pills -->
+      <!-- 3 Elevated Crisp Feature Pills -->
       <g transform="translate(0, 214)">
         <!-- Pill 1 -->
-        <rect x="0" y="0" width="152" height="40" rx="12" fill="url(#pillGlass)" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
-        <circle cx="20" cy="20" r="4.5" fill="#38BDF8"/>
-        <text x="34" y="25" class="pill" font-size="13.5" fill="#F1F5F9">Live SSE Sync</text>
+        <rect x="0" y="0" width="152" height="40" rx="12" fill="#FFFFFF" stroke="#B8D8EE" stroke-width="1.2" filter="url(#chipShadow)"/>
+        <circle cx="20" cy="20" r="4.5" fill="#0273A8"/>
+        <text x="34" y="25" class="pill" font-size="13.5" fill="#0B192C">Live SSE Sync</text>
 
         <!-- Pill 2 -->
-        <rect x="166" y="0" width="150" height="40" rx="12" fill="url(#pillGlass)" stroke="#F58220" stroke-opacity="0.35" stroke-width="1"/>
-        <circle cx="186" cy="20" r="4.5" fill="#FB923C"/>
-        <text x="200" y="25" class="pill" font-size="13.5" fill="#F1F5F9">5 Languages</text>
+        <rect x="166" y="0" width="150" height="40" rx="12" fill="#FFFFFF" stroke="#F8CFA8" stroke-width="1.2" filter="url(#chipShadow)"/>
+        <circle cx="186" cy="20" r="4.5" fill="#F58220"/>
+        <text x="200" y="25" class="pill" font-size="13.5" fill="#0B192C">5 Languages</text>
 
         <!-- Pill 3 -->
-        <rect x="330" y="0" width="176" height="40" rx="12" fill="url(#pillGlass)" stroke="#34D399" stroke-opacity="0.34" stroke-width="1"/>
-        <circle cx="350" cy="20" r="4.5" fill="#34D399"/>
-        <text x="364" y="25" class="pill" font-size="13.5" fill="#F1F5F9">2x PNG &amp; Excel</text>
+        <rect x="330" y="0" width="176" height="40" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2" filter="url(#chipShadow)"/>
+        <circle cx="350" cy="20" r="4.5" fill="#059669"/>
+        <text x="364" y="25" class="pill" font-size="13.5" fill="#0B192C">2x PNG &amp; Excel</text>
       </g>
     </g>
 
@@ -306,36 +290,36 @@
     <!-- Breathing Ground Shadow -->
     <g transform="translate(930, 316)">
       <g class="shadow-breath">
-        <ellipse cx="0" cy="0" rx="88" ry="18" fill="url(#floorShadow)"/>
+        <ellipse cx="0" cy="0" rx="92" ry="18" fill="url(#floorShadow)"/>
       </g>
     </g>
 
-    <!-- Tilted 3D Blue Orbit Ring + Orbiting Energy Sphere -->
+    <!-- Tilted 3D Ocean Blue Orbit Ring + Orbiting Sphere -->
     <g transform="rotate(-21, 930, 184)">
-      <ellipse cx="930" cy="184" rx="168" ry="62" fill="none" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1.6"/>
-      <ellipse cx="930" cy="184" rx="168" ry="62" fill="none" stroke="#7DD3FC" stroke-opacity="0.65" stroke-width="1.4" class="ring-dash"/>
-      <circle r="6.5" fill="#38BDF8" filter="url(#softGlow)">
+      <ellipse cx="930" cy="184" rx="168" ry="62" fill="none" stroke="#0273A8" stroke-opacity="0.28" stroke-width="1.8"/>
+      <ellipse cx="930" cy="184" rx="168" ry="62" fill="none" stroke="#0284C7" stroke-opacity="0.65" stroke-width="1.6" class="ring-dash"/>
+      <circle r="6.5" fill="#0273A8" filter="url(#softGlow)">
         <animateMotion dur="7.5s" repeatCount="indefinite" rotate="auto">
           <mpath xlink:href="#orbitBluePath"/>
         </animateMotion>
       </circle>
-      <circle r="2.8" fill="#FFFFFF">
+      <circle r="2.6" fill="#FFFFFF">
         <animateMotion dur="7.5s" repeatCount="indefinite" rotate="auto">
           <mpath xlink:href="#orbitBluePath"/>
         </animateMotion>
       </circle>
     </g>
 
-    <!-- Tilted 3D Orange Orbit Ring + Counter-Orbiting Sphere -->
+    <!-- Tilted 3D Warm Orange Orbit Ring + Counter-Orbiting Sphere -->
     <g transform="rotate(23, 930, 184)">
-      <ellipse cx="930" cy="184" rx="156" ry="56" fill="none" stroke="#F58220" stroke-opacity="0.32" stroke-width="1.6"/>
-      <ellipse cx="930" cy="184" rx="156" ry="56" fill="none" stroke="#FDBA74" stroke-opacity="0.65" stroke-width="1.4" class="ring-dash-rev"/>
-      <circle r="6" fill="#FB923C" filter="url(#softGlow)">
+      <ellipse cx="930" cy="184" rx="156" ry="56" fill="none" stroke="#F58220" stroke-opacity="0.28" stroke-width="1.8"/>
+      <ellipse cx="930" cy="184" rx="156" ry="56" fill="none" stroke="#F58220" stroke-opacity="0.65" stroke-width="1.6" class="ring-dash-rev"/>
+      <circle r="6" fill="#F58220" filter="url(#softGlow)">
         <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
           <mpath xlink:href="#orbitOrangePath"/>
         </animateMotion>
       </circle>
-      <circle r="2.5" fill="#FFF7ED">
+      <circle r="2.4" fill="#FFF7ED">
         <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
           <mpath xlink:href="#orbitOrangePath"/>
         </animateMotion>
@@ -346,9 +330,9 @@
     <g transform="translate(930, 184)">
       <g class="medallion-float" filter="url(#cardShadow)">
         <!-- 3D Extruded Depth Layers -->
-        <rect x="-76" y="-64" width="152" height="152" rx="34" fill="#082F49" opacity="0.92"/>
-        <rect x="-76" y="-68" width="152" height="152" rx="34" fill="url(#medallionEdge)" opacity="0.95"/>
-        <rect x="-76" y="-72" width="152" height="152" rx="34" fill="#E2E8F0"/>
+        <rect x="-76" y="-64" width="152" height="152" rx="34" fill="#0B192C" opacity="0.88"/>
+        <rect x="-76" y="-68" width="152" height="152" rx="34" fill="url(#medallionEdge)" opacity="0.96"/>
+        <rect x="-76" y="-72" width="152" height="152" rx="34" fill="#E0F2FE"/>
         <!-- Top Glossy Porcelain Face -->
         <rect x="-76" y="-76" width="152" height="152" rx="34" fill="#FFFFFF" stroke="url(#medallionRim)" stroke-width="2.5"/>
 
@@ -363,29 +347,29 @@
       </g>
     </g>
 
-    <!-- Floating 3D Glass Telemetry Chip A (Top-Left of Medallion) -->
+    <!-- Floating Crisp 3D Glass Telemetry Chip A (Top-Left of Medallion) -->
     <g transform="translate(682, 46)">
-      <g class="bob-a" filter="url(#cardShadow)">
-        <rect x="0" y="0" width="154" height="50" rx="14" fill="url(#chipGlass)" stroke="#38BDF8" stroke-opacity="0.40" stroke-width="1"/>
-        <circle cx="22" cy="25" r="10" fill="#10B981" fill-opacity="0.18"/>
-        <path d="M 17.5,25 L 20.8,28.3 L 26.8,21.5" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="40" y="22" class="pill" font-size="12" fill="#F8FAFC">Live SSE Sync</text>
-        <text x="40" y="37" class="sub" font-size="10.5" fill="#94A3B8">Instant Admin Update</text>
+      <g class="bob-a" filter="url(#chipShadow)">
+        <rect x="0" y="0" width="158" height="50" rx="14" fill="#FFFFFF" stroke="#B8D8EE" stroke-width="1.2"/>
+        <circle cx="22" cy="25" r="10.5" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+        <path d="M 17.5,25 L 20.8,28.3 L 26.8,21.5" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="41" y="22" class="pill" font-size="12" fill="#0B192C">Live SSE Sync</text>
+        <text x="41" y="37" class="sub" font-size="10.5" fill="#52657A">Instant Admin Update</text>
       </g>
     </g>
 
-    <!-- Floating 3D Glass Telemetry Chip B (Bottom-Right of Medallion) -->
-    <g transform="translate(1018, 268)">
-      <g class="bob-b" filter="url(#cardShadow)">
-        <rect x="0" y="0" width="154" height="50" rx="14" fill="url(#chipGlass)" stroke="#F58220" stroke-opacity="0.42" stroke-width="1"/>
-        <rect x="13" y="15" width="20" height="20" rx="6" fill="#F58220" fill-opacity="0.18" stroke="#FB923C" stroke-opacity="0.6" stroke-width="1"/>
-        <path d="M 18,22 H 28 M 18,25.5 H 28 M 18,29 H 24" stroke="#FDBA74" stroke-width="1.6" stroke-linecap="round"/>
-        <text x="41" y="22" class="pill" font-size="12" fill="#F8FAFC">SQLite WAL</text>
-        <text x="41" y="37" class="sub" font-size="10.5" fill="#94A3B8">Auto Daily Backup</text>
+    <!-- Floating Crisp 3D Glass Telemetry Chip B (Bottom-Right of Medallion) -->
+    <g transform="translate(1016, 268)">
+      <g class="bob-b" filter="url(#chipShadow)">
+        <rect x="0" y="0" width="156" height="50" rx="14" fill="#FFFFFF" stroke="#F8CFA8" stroke-width="1.2"/>
+        <rect x="13" y="15" width="20" height="20" rx="6" fill="#FFF3E6" stroke="#F58220" stroke-opacity="0.55" stroke-width="1"/>
+        <path d="M 18,22 H 28 M 18,25.5 H 28 M 18,29 H 24" stroke="#D96B0F" stroke-width="1.7" stroke-linecap="round"/>
+        <text x="41" y="22" class="pill" font-size="12" fill="#0B192C">SQLite WAL</text>
+        <text x="41" y="37" class="sub" font-size="10.5" fill="#52657A">Auto Daily Backup</text>
       </g>
     </g>
   </g>
 
-  <!-- Crisp Outer Metallic Glass Border -->
-  <rect x="1.5" y="1.5" width="1197" height="377" rx="22.5" fill="none" stroke="url(#borderGlow)" stroke-width="1.5"/>
+  <!-- Crisp Outer Executive Glass Border -->
+  <rect x="1.5" y="1.5" width="1197" height="377" rx="22.5" fill="none" stroke="url(#frameRim)" stroke-width="1.5"/>
 </svg>

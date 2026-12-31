@@ -33,11 +33,11 @@ export function TextSizeToggle({ variant = 'dark' }: { variant?: 'dark' | 'light
       className={`inline-flex min-h-[42px] items-center justify-between gap-2 rounded-2xl px-3.5 py-2 text-[13px] font-bold transition-all ${
         isDark
           ? large
-            ? 'bg-[#DCD3FD] text-[#141417]'
+            ? 'bg-gradient-to-r from-[#0273A8] to-[#0284C7] text-white ring-1 ring-[#38BDF8]/40'
             : 'border border-white/15 bg-white/[0.08] text-white hover:bg-white/15'
           : large
-            ? 'border-2 border-[#654CD6] bg-[#ECE6FF] text-[#281E5C]'
-            : 'border-2 border-[#CFCFD9] bg-white text-[#141417] hover:bg-[#F5F5FA]'
+            ? 'border-2 border-[#0273A8] bg-[#E6F4FC] text-[#02547D]'
+            : 'border-2 border-[#D2DFEE] bg-white text-[#0B192C] hover:bg-[#F2F8FD]'
       }`}
       title="Switch between Normal and Extra Large readable text"
     >
@@ -49,11 +49,11 @@ export function TextSizeToggle({ variant = 'dark' }: { variant?: 'dark' | 'light
         className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
           isDark
             ? large
-              ? 'bg-[#141417] text-white'
-              : 'bg-white/15 text-[#DCD3FD]'
+              ? 'bg-[#0B192C] text-[#FDBA74]'
+              : 'bg-white/15 text-[#BAE6FD]'
             : large
-              ? 'bg-[#141417] text-white'
-              : 'bg-[#F2F3F7] text-[#141417]'
+              ? 'bg-[#0B192C] text-white'
+              : 'bg-[#F4F7FB] text-[#0B192C]'
         }`}
       >
         {large ? t.largeText : t.normal}

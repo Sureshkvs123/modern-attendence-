@@ -180,8 +180,8 @@ export function HeadDashboardPage() {
                     onClick={() => handleSelectTeam(t.id)}
                     className={`min-h-[48px] rounded-full px-5 py-2.5 text-base font-extrabold transition-all duration-150 active:scale-95 ${
                       t.id === activeTeamId
-                        ? 'bg-[#141417] text-white shadow-sm'
-                        : 'border-2 border-[#CFCFD9] bg-white text-[#141417] hover:bg-[#ECE6FF]'
+                        ? 'bg-[#0B192C] text-white shadow-sm'
+                        : 'border-2 border-[#D2DFEE] bg-white text-[#0B192C] hover:border-[#0273A8]/50 hover:bg-[#EAF5FC]'
                     }`}
                   >
                     {t.name}
@@ -192,30 +192,30 @@ export function HeadDashboardPage() {
 
             {/* Team Head Dual Full Day + Half Day Attendance Card */}
             <form onSubmit={handleSubmit} className="wt-card overflow-hidden">
-              <div className="wt-hero-card px-4 py-4 sm:px-6 sm:py-5">
+              <div className="wt-hero-card border-b border-[#CBE3F4] px-4 py-4 sm:px-6 sm:py-5">
                 <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex rounded-full bg-white px-3.5 py-1 text-xs font-extrabold text-[#2B1D6B]">
+                      <span className="inline-flex rounded-full bg-white px-3.5 py-1 text-xs font-extrabold text-[#025B87] ring-1 ring-[#CBE3F4]">
                         {selectedTeam.departmentName}
                       </span>
                       {user?.fullName && (
-                        <span className="inline-flex rounded-full bg-[#141417] px-3.5 py-1 text-xs font-bold text-[#DCD3FD]">
+                        <span className="inline-flex rounded-full bg-[#0B192C] px-3.5 py-1 text-xs font-bold text-[#FDBA74]">
                           {t.teamHeadBadge}: {user.fullName}
                         </span>
                       )}
                     </div>
-                    <h1 className="mt-2 text-[28px] font-extrabold tracking-tight text-[#141417]">
+                    <h1 className="mt-2 text-[28px] font-extrabold tracking-tight text-[#0B192C]">
                       {selectedTeam.name}
                     </h1>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-sm font-bold text-[#2D2457]">
-                      <CalendarDays className="h-4 w-4" />
+                    <p className="mt-0.5 flex items-center gap-1.5 text-sm font-bold text-[#475569]">
+                      <CalendarDays className="h-4 w-4 text-[#0273A8]" />
                       {formatLongDate(dashboard.date, lang)}
                     </p>
                   </div>
 
                   {selectedSummary?.todayMarkedAt && (
-                    <div className="wt-pop-spring rounded-2xl bg-emerald-700 px-4 py-2.5 text-center text-white">
+                    <div className="wt-pop-spring rounded-2xl bg-emerald-700 px-4 py-2.5 text-center text-white shadow-sm">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-100">
                         {t.savedToday}
                       </p>
@@ -231,9 +231,9 @@ export function HeadDashboardPage() {
                 </div>
               </div>
 
-              <div className="h-2 w-full bg-[#ECE6FF]">
+              <div className="h-2 w-full bg-[#E2EFF8]">
                 <div
-                  className="wt-progress-fill h-full bg-gradient-to-r from-[#654CD6] to-emerald-500"
+                  className="wt-progress-fill h-full bg-gradient-to-r from-[#0273A8] via-[#0EA5E9] to-[#F58220]"
                   style={{
                     width: `${Math.min(
                       100,
@@ -297,8 +297,8 @@ export function HeadDashboardPage() {
 
             {/* Recent Days History */}
             <div className="wt-card overflow-hidden">
-              <div className="flex items-center justify-between border-b border-black/10 px-4 py-3.5 sm:px-6 sm:py-4">
-                <h2 className="text-base font-extrabold text-[#141417]">{t.recentDays}</h2>
+              <div className="flex items-center justify-between border-b border-[#E2EAF4] px-4 py-3.5 sm:px-6 sm:py-4">
+                <h2 className="text-base font-extrabold text-[#0B192C]">{t.recentDays}</h2>
                 <button
                   type="button"
                   onClick={() => void loadData()}
@@ -317,17 +317,17 @@ export function HeadDashboardPage() {
                   />
                 </div>
               ) : (
-                <div className="divide-y divide-black/[0.06]">
+                <div className="divide-y divide-[#EEF3F8]">
                   {history.slice(0, 14).map((row) => (
                     <div
                       key={row.id}
-                      className="flex flex-col gap-2 px-4 py-3.5 transition-colors hover:bg-[#FAFAFC] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6 sm:py-4"
+                      className="flex flex-col gap-2 px-4 py-3.5 transition-colors hover:bg-[#F8FBFE] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-6 sm:py-4"
                     >
                       <div>
-                        <p className="text-base font-extrabold text-[#141417]">
+                        <p className="text-base font-extrabold text-[#0B192C]">
                           {formatDisplayDate(row.sessionDate, lang)}
                         </p>
-                        <p className="text-sm font-semibold text-[#4A4A55]">{row.teamName}</p>
+                        <p className="text-sm font-semibold text-[#52657A]">{row.teamName}</p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         {row.fullDayCount > 0 && (

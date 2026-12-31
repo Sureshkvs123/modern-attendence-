@@ -50,10 +50,10 @@ export function SpotlightCard({
 export function HeroMotionBackdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="wt-liquid-blob absolute -right-10 -top-14 h-72 w-72 bg-gradient-to-br from-white/75 via-[#C5B6FA]/55 to-[#7C65E8]/30 blur-xl" />
-      <div className="wt-float-orb-1 absolute right-24 top-6 h-20 w-20 rounded-full bg-gradient-to-br from-white/85 to-[#B9A7F8]/60 shadow-lg blur-[1px]" />
-      <div className="wt-float-orb-2 absolute bottom-4 right-56 h-12 w-12 rounded-full bg-gradient-to-br from-[#FFFFFF]/90 to-[#8E74F2]/55" />
-      <div className="wt-float-orb-3 absolute -bottom-10 left-1/3 h-40 w-40 rounded-full bg-[#C5B6FA]/35 blur-2xl" />
+      <div className="wt-liquid-blob absolute -right-10 -top-14 h-72 w-72 bg-gradient-to-br from-white/75 via-[#7DD3FC]/35 to-[#0273A8]/20 blur-xl" />
+      <div className="wt-float-orb-1 absolute right-24 top-6 h-20 w-20 rounded-full bg-gradient-to-br from-white/85 to-[#7DD3FC]/55 shadow-lg blur-[1px]" />
+      <div className="wt-float-orb-2 absolute bottom-4 right-56 h-12 w-12 rounded-full bg-gradient-to-br from-[#FFFFFF]/90 to-[#FDBA74]/60" />
+      <div className="wt-float-orb-3 absolute -bottom-10 left-1/3 h-40 w-40 rounded-full bg-[#F58220]/15 blur-2xl" />
     </div>
   );
 }
@@ -85,16 +85,16 @@ export function LiveWaveBars({ colorClass = 'bg-emerald-300' }: { colorClass?: s
 }
 
 const SPARKLES: Array<{ x: string; y: string; color: string; size: number; delay: string }> = [
-  { x: '-26px', y: '-22px', color: '#DCD3FD', size: 7, delay: '0ms' },
+  { x: '-26px', y: '-22px', color: '#38BDF8', size: 7, delay: '0ms' },
   { x: '0px', y: '-30px', color: '#FFFFFF', size: 6, delay: '25ms' },
   { x: '26px', y: '-22px', color: '#A7F3D0', size: 7, delay: '45ms' },
-  { x: '34px', y: '-2px', color: '#FDE68A', size: 6, delay: '35ms' },
-  { x: '24px', y: '24px', color: '#DCD3FD', size: 7, delay: '65ms' },
+  { x: '34px', y: '-2px', color: '#FB923C', size: 6, delay: '35ms' },
+  { x: '24px', y: '24px', color: '#38BDF8', size: 7, delay: '65ms' },
   { x: '2px', y: '30px', color: '#A7F3D0', size: 6, delay: '55ms' },
   { x: '-24px', y: '24px', color: '#FFFFFF', size: 7, delay: '15ms' },
-  { x: '-34px', y: '0px', color: '#FDE68A', size: 6, delay: '40ms' },
+  { x: '-34px', y: '0px', color: '#FB923C', size: 6, delay: '40ms' },
   { x: '16px', y: '-28px', color: '#FDE68A', size: 5, delay: '80ms' },
-  { x: '-16px', y: '28px', color: '#C5B6FA', size: 5, delay: '90ms' },
+  { x: '-16px', y: '28px', color: '#7DD3FC', size: 5, delay: '90ms' },
 ];
 
 /**

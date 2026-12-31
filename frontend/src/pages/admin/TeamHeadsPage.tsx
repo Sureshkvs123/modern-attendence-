@@ -167,8 +167,8 @@ export function TeamHeadsPage() {
               className="wt-card space-y-4 p-6 xl:col-span-2"
             >
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#141417]">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ECE6FF] text-[#4F39B3]">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#0B192C]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E6F4FC] text-[#0273A8] ring-1 ring-[#C5E3F6]">
                     <UserCheck className="h-4 w-4" />
                   </span>
                   {editingId ? t.editHeadTitle : t.addHeadTitle}
@@ -177,7 +177,7 @@ export function TeamHeadsPage() {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F2F3F7] text-[#5C5C66]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EEF4FA] text-[#475569]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -204,9 +204,9 @@ export function TeamHeadsPage() {
               <div>
                 <span className="wt-label">{t.assignTeamsLabel}</span>
                 {teams.length === 0 ? (
-                  <p className="text-xs font-medium text-[#7B7B86]">{t.createTeamsFirstHint}</p>
+                  <p className="text-xs font-medium text-[#64748B]">{t.createTeamsFirstHint}</p>
                 ) : (
-                  <div className="flex max-h-52 flex-wrap gap-2 overflow-y-auto rounded-2xl border border-[#E4E4EC] bg-[#FAFAFC] p-3">
+                  <div className="flex max-h-52 flex-wrap gap-2 overflow-y-auto rounded-2xl border border-[#DCE7F3] bg-[#F8FBFE] p-3">
                     {teams.map((tm) => {
                       const checked = selectedTeamIds.includes(tm.id);
                       return (
@@ -216,8 +216,8 @@ export function TeamHeadsPage() {
                           onClick={() => toggleTeamSelection(tm.id)}
                           className={`min-h-[42px] rounded-full px-4 py-2 text-sm font-bold transition-all ${
                             checked
-                              ? 'bg-[#DCD3FD] text-[#1E1547] ring-2 ring-[#654CD6]'
-                              : 'bg-white text-[#2B2B33] ring-1 ring-black/15 hover:bg-[#F2F3F7]'
+                              ? 'bg-[#0273A8] text-white shadow-sm ring-2 ring-[#7DD3FC]'
+                              : 'bg-white text-[#1E324A] ring-1 ring-[#CBD7E6] hover:bg-[#EAF5FC]'
                           }`}
                         >
                           {tm.name}
@@ -237,20 +237,20 @@ export function TeamHeadsPage() {
                 {saving ? t.savingBtn : editingId ? t.saveChangesBtn : t.createHeadBtn}
               </button>
 
-              <p className="flex items-start gap-2 rounded-2xl bg-[#F6F3FF] p-3.5 text-xs font-semibold text-[#3C2F70]">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#654CD6]" />
+              <p className="flex items-start gap-2 rounded-2xl border border-[#CDE3F2] bg-[#F2F8FD] p-3.5 text-xs font-semibold text-[#1E3A5F]">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0273A8]" />
                 {t.headIsolationNote}
               </p>
             </form>
 
             {/* Team Heads List */}
             <div className="wt-card overflow-hidden xl:col-span-3">
-              <div className="flex items-center justify-between border-b border-black/[0.06] px-6 py-4">
+              <div className="flex items-center justify-between border-b border-[#E2EAF4] px-6 py-4">
                 <div>
-                  <h2 className="text-[16px] font-extrabold text-[#141417]">
+                  <h2 className="text-[16px] font-extrabold text-[#0B192C]">
                     {t.registeredHeadsTitle}
                   </h2>
-                  <p className="text-xs font-semibold text-[#4A4A55]">
+                  <p className="text-xs font-semibold text-[#52657A]">
                     {t.registeredHeadsSubtitle}
                   </p>
                 </div>
@@ -292,16 +292,16 @@ export function TeamHeadsPage() {
                     return (
                       <div
                         key={head.id}
-                        className="space-y-3.5 px-6 py-5 transition-colors hover:bg-[#FAFAFC]"
+                        className="space-y-3.5 px-6 py-5 transition-colors hover:bg-[#F8FBFE]"
                       >
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                           <div className="flex items-start gap-3">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ECE6FF] text-base font-extrabold text-[#38248F]">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#E6F4FC] to-[#FFF2E3] text-base font-extrabold text-[#025B87] ring-1 ring-[#C5E3F6]">
                               {head.fullName.charAt(0).toUpperCase()}
                             </div>
                             <div className="space-y-1.5">
                               <div>
-                                <p className="text-base font-extrabold text-[#141417]">
+                                <p className="text-base font-extrabold text-[#0B192C]">
                                   {head.fullName}
                                 </p>
                               </div>
@@ -342,7 +342,7 @@ export function TeamHeadsPage() {
                         </div>
 
                         {/* Personal 1-Tap Portal Sharing Bar */}
-                        <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-[#F5F3FF] p-3">
+                        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#DCEAF6] bg-[#F3F8FD] p-3">
                           <a
                             href={headUrl}
                             target="_blank"

@@ -1,0 +1,927 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes wtPageEnter {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(5deg) translateY(18px) translateZ(-22px) scale(0.985);
+    filter: blur(2.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translateY(0) translateZ(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes wtCubeSpin {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg);
+  }
+}
+
+@keyframes wtReportFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes wtFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wtStaggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wtSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wtPopSpring {
+  0% {
+    transform: scale(0.84);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wtSlotFlip {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) rotateX(-35deg) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-3px) rotateX(6deg) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes wtCheckBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-22deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.22) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes wtRippleWave {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(101, 76, 214, 0.55),
+      0 0 0 0 rgba(220, 211, 253, 0.8);
+  }
+  100% {
+    box-shadow:
+      0 0 0 13px rgba(101, 76, 214, 0),
+      0 0 0 24px rgba(220, 211, 253, 0);
+  }
+}
+
+@keyframes wtSparkleOut {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1.1) rotate(0deg);
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx, 20px), var(--sy, -20px)) scale(0.2) rotate(90deg);
+  }
+}
+
+@keyframes wtGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes wtLiquidMorph {
+  0%,
+  100% {
+    border-radius: 58% 42% 64% 36% / 44% 58% 42% 56%;
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+  }
+  33% {
+    border-radius: 40% 60% 44% 56% / 60% 38% 62% 40%;
+    transform: translate(-18px, 12px) scale(1.09) rotate(12deg);
+  }
+  66% {
+    border-radius: 66% 34% 50% 50% / 46% 64% 36% 54%;
+    transform: translate(14px, -10px) scale(0.94) rotate(-8deg);
+  }
+}
+
+@keyframes wtFloatOrb1 {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(18px, -16px) scale(1.1);
+  }
+}
+
+@keyframes wtFloatOrb2 {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-20px, 14px) scale(0.92);
+  }
+}
+
+@keyframes wtFloatOrb3 {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(12px, 18px) scale(1.08);
+  }
+}
+
+@keyframes wtFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-13px) rotate(2.8deg);
+  }
+}
+
+@keyframes wtOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wtOrbA {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(10px, -14px);
+  }
+}
+
+@keyframes wtOrbB {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-11px, 12px);
+  }
+}
+
+@keyframes wtWaveBar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes wtSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  38%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes wtLogoGlint {
+  0%,
+  75%,
+  100% {
+    transform: translateX(-150%) skewX(-24deg);
+    opacity: 0;
+  }
+  84% {
+    opacity: 0.7;
+  }
+  94% {
+    transform: translateX(220%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wtLogoRimShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes wtLogoSpark {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes wtBrandFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes wtTickCircleDraw {
+  from {
+    stroke-dashoffset: 220;
+    opacity: 0.3;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes wtTickMarkDraw {
+  0% {
+    stroke-dashoffset: 80;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes wtOverlayCardIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) translateY(16px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes wtLogo3DSway {
+  0%,
+  100% {
+    transform: rotateY(-14deg) rotateX(6deg) translateY(0px);
+  }
+  50% {
+    transform: rotateY(14deg) rotateX(-5deg) translateY(-3px);
+  }
+}
+
+@keyframes wtShowcase3D {
+  0%,
+  100% {
+    transform: translateY(0px) rotateY(-20deg) rotateX(10deg) rotateZ(-1.5deg);
+  }
+  25% {
+    transform: translateY(-10px) rotateY(4deg) rotateX(-6deg) rotateZ(1deg);
+  }
+  50% {
+    transform: translateY(-14px) rotateY(22deg) rotateX(8deg) rotateZ(2deg);
+  }
+  75% {
+    transform: translateY(-6px) rotateY(-4deg) rotateX(-8deg) rotateZ(-1deg);
+  }
+}
+
+@keyframes wtRingSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wtRingSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes wtShadowBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: scale(0.72);
+    opacity: 0.16;
+  }
+}
+
+@keyframes wtNavGlow {
+  0%,
+  100% {
+    box-shadow: 0 6px 22px -6px rgba(220, 211, 253, 0.55);
+  }
+  50% {
+    box-shadow: 0 8px 28px -4px rgba(197, 182, 250, 0.85);
+  }
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  html.wt-large-text {
+    font-size: 18px;
+  }
+
+  html,
+  body {
+    font-family:
+      'Plus Jakarta Sans',
+      'Inter',
+      'Noto Sans Tamil',
+      'Noto Sans Devanagari',
+      'Noto Sans Malayalam',
+      'Noto Sans Telugu',
+      system-ui,
+      -apple-system,
+      sans-serif;
+    background-color: #f2f3f7;
+    color: #141417;
+    overflow-x: hidden;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .wt-card {
+    @apply rounded-[24px] border border-black/[0.08] bg-white shadow-card transition-all duration-200;
+  }
+
+  .wt-card-interactive {
+    @apply rounded-[24px] border border-black/[0.08] bg-white shadow-card transition-all duration-200 hover:-translate-y-1.5 hover:border-[#A590F5] hover:shadow-elevated;
+  }
+
+  /* Unique cursor-tracking 3D tilt & glowing lavender spotlight card */
+  .wt-spotlight-card {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .wt-spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(124, 101, 232, 0.24),
+      rgba(220, 211, 253, 0.12) 45%,
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wt-spotlight-card:hover::before {
+    opacity: 1;
+  }
+
+  .wt-card-subtle {
+    @apply rounded-[22px] border border-black/[0.08] bg-[#F6F6FA];
+  }
+
+  .wt-card-dark {
+    @apply rounded-[24px] border border-white/[0.1] bg-[#141417] text-white shadow-elevated;
+  }
+
+  /* Living flowing lavender-violet hero banner with crisp sheen */
+  .wt-hero-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(125deg, #f3efff 0%, #e4dbfd 28%, #d7cbfc 54%, #ebe4ff 78%, #f5f1ff 100%);
+    background-size: 240% 240%;
+    animation: wtGradientFlow 7.5s ease-in-out infinite;
+  }
+
+  .wt-hero-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 38%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.48) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    pointer-events: none;
+    animation: wtSheenSweep 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* Glossy hover light sweep on key action buttons */
+  .wt-btn-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wt-btn-sheen::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.28) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-22deg);
+    transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .wt-btn-sheen:hover::after {
+    left: 150%;
+  }
+
+  .wt-logo-glint {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wt-logo-glint::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 60%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: wtLogoGlint 5.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .wt-logo-rim {
+    background: linear-gradient(135deg, #dcd3fd, #34d399, #7c65e8, #dcd3fd);
+    background-size: 260% 260%;
+    animation: wtLogoRimShift 4.5s ease-in-out infinite;
+  }
+
+  .wt-logo-spark {
+    transform-origin: 30px 10.5px;
+    animation: wtLogoSpark 2.2s ease-in-out infinite;
+  }
+
+  .wt-brand-gradient {
+    background-size: 220% 220%;
+    animation: wtBrandFlow 5.5s ease-in-out infinite;
+  }
+
+  .wt-tick-circle-draw {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+    animation: wtTickCircleDraw 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .wt-tick-mark-draw {
+    stroke-dasharray: 80;
+    stroke-dashoffset: 80;
+    animation: wtTickMarkDraw 380ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+  }
+
+  .wt-3d-stage {
+    perspective: 900px;
+  }
+
+  .wt-3d-preserve {
+    transform-style: preserve-3d;
+  }
+
+  .wt-logo-3d-sway {
+    transform-style: preserve-3d;
+    animation: wtLogo3DSway 4.2s ease-in-out infinite;
+  }
+
+  .wt-showcase-3d {
+    transform-style: preserve-3d;
+    animation: wtShowcase3D 6.2s ease-in-out infinite;
+  }
+
+  .wt-ring-spin-cw {
+    animation: wtRingSpinCW 11s linear infinite;
+  }
+
+  .wt-ring-spin-ccw {
+    animation: wtRingSpinCCW 15s linear infinite;
+  }
+
+  .wt-shadow-breathe {
+    animation: wtShadowBreathe 6.2s ease-in-out infinite;
+  }
+
+  /* True 6-face CSS 3D Floating Glass Prism Cube */
+  .wt-3d-cube {
+    transform-style: preserve-3d;
+    animation: wtCubeSpin 18s linear infinite;
+  }
+
+  .wt-3d-cube-slow {
+    transform-style: preserve-3d;
+    animation: wtCubeSpin 26s linear infinite reverse;
+  }
+
+  .wt-cube-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    border: 1.5px solid rgba(2, 115, 168, 0.32);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(2, 115, 168, 0.14));
+    backdrop-filter: blur(2px);
+  }
+
+  .wt-cube-front {
+    transform: translateZ(32px);
+  }
+  .wt-cube-back {
+    transform: rotateY(180deg) translateZ(32px);
+  }
+  .wt-cube-right {
+    transform: rotateY(90deg) translateZ(32px);
+    border-color: rgba(245, 130, 32, 0.35);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(245, 130, 32, 0.16));
+  }
+  .wt-cube-left {
+    transform: rotateY(-90deg) translateZ(32px);
+  }
+  .wt-cube-top {
+    transform: rotateX(90deg) translateZ(32px);
+    border-color: rgba(245, 130, 32, 0.32);
+  }
+  .wt-cube-bottom {
+    transform: rotateX(-90deg) translateZ(32px);
+  }
+
+  .wt-cube-face-sm {
+    position: absolute;
+    inset: 0;
+    border-radius: 7px;
+    border: 1.5px solid rgba(245, 130, 32, 0.36);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(245, 130, 32, 0.16));
+  }
+  .wt-cube-front-sm {
+    transform: translateZ(20px);
+  }
+  .wt-cube-back-sm {
+    transform: rotateY(180deg) translateZ(20px);
+  }
+  .wt-cube-right-sm {
+    transform: rotateY(90deg) translateZ(20px);
+    border-color: rgba(2, 115, 168, 0.36);
+  }
+  .wt-cube-left-sm {
+    transform: rotateY(-90deg) translateZ(20px);
+  }
+  .wt-cube-top-sm {
+    transform: rotateX(90deg) translateZ(20px);
+  }
+  .wt-cube-bottom-sm {
+    transform: rotateX(-90deg) translateZ(20px);
+  }
+
+  /* Tactile 3D physical key press depth for number pad buttons */
+  .wt-key-3d {
+    box-shadow: 0 4px 0 rgba(20, 20, 23, 0.14), 0 6px 12px -6px rgba(20, 20, 23, 0.16);
+  }
+  .wt-key-3d:active {
+    transform: translateY(3px) scale(0.97);
+    box-shadow: 0 1px 0 rgba(20, 20, 23, 0.14);
+  }
+
+  .wt-report-3d-float {
+    transform-style: preserve-3d;
+    animation: wtReportFloat 6s ease-in-out infinite;
+  }
+
+  .wt-overlay-card-in {
+    animation: wtOverlayCardIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .wt-page-enter {
+    animation: wtPageEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .wt-fade-up {
+    animation: wtFadeUp 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .wt-stagger-item {
+    animation: wtStaggerIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .wt-slide-down {
+    animation: wtSlideDown 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .wt-pop-spring {
+    animation: wtPopSpring 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .wt-slot-flip {
+    animation: wtSlotFlip 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .wt-check-bounce {
+    animation: wtCheckBounce 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .wt-ripple-wave {
+    animation: wtRippleWave 560ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+
+  .wt-sparkle-dot {
+    animation: wtSparkleOut 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .wt-wave-bar {
+    transform-origin: bottom;
+    animation: wtWaveBar 1.05s ease-in-out infinite;
+  }
+
+  .wt-liquid-blob {
+    animation: wtLiquidMorph 8.5s ease-in-out infinite;
+  }
+
+  .wt-float-orb-1 {
+    animation: wtFloatOrb1 5.5s ease-in-out infinite;
+  }
+
+  .wt-float-orb-2 {
+    animation: wtFloatOrb2 6.8s ease-in-out infinite;
+  }
+
+  .wt-float-orb-3 {
+    animation: wtFloatOrb3 7.6s ease-in-out infinite;
+  }
+
+  .wt-float-slow {
+    transform-origin: center;
+    animation: wtFloatSlow 4.5s ease-in-out infinite;
+  }
+
+  .wt-orbit-spin {
+    transform-origin: 196px 114px;
+    animation: wtOrbitSpin 22s linear infinite;
+  }
+
+  .wt-orb-a {
+    animation: wtOrbA 4.2s ease-in-out infinite;
+  }
+
+  .wt-orb-b {
+    animation: wtOrbB 5.6s ease-in-out infinite;
+  }
+
+  .wt-nav-active {
+    animation: wtNavGlow 3.2s ease-in-out infinite;
+  }
+
+  /* Smooth glossy progress fill */
+  .wt-progress-fill {
+    position: relative;
+    overflow: hidden;
+    transition: width 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wt-progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 48%;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.5) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: wtSheenSweep 3.4s ease-in-out infinite;
+  }
+
+  /* Larger, high-contrast inputs with clear borders for easy reading & tapping */
+  .wt-input {
+    @apply min-h-[48px] w-full rounded-2xl border-2 border-[#CFCFD9] bg-white px-4 py-2.5 text-[15px] font-semibold text-[#141417] placeholder-[#6B6B76] transition-all duration-150 focus:border-[#654CD6] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#DCD3FD]/80 disabled:bg-[#F2F3F7] disabled:text-[#6B6B76];
+  }
+
+  /* Clear, dark, readable field labels */
+  .wt-label {
+    @apply mb-2 block text-[13.5px] font-bold tracking-[0.01em] text-[#2B2B33];
+  }
+
+  /* Generous >= 48px touch-target buttons with smooth tactile press */
+  .wt-btn-primary {
+    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#141417] px-6 py-3 text-[15px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#2A2A32] hover:shadow-lg active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#141417]/20 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+  }
+
+  .wt-btn-accent {
+    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#141417] px-6 py-3 text-[15px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#2A2A32] active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#DCD3FD] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .wt-btn-lavender {
+    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border-2 border-[#B9A7F8] bg-[#E8E1FE] px-6 py-3 text-[15px] font-extrabold text-[#1E1547] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#DCD3FD] hover:shadow-md active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#DCD3FD] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .wt-btn-whatsapp {
+    @apply wt-btn-sheen inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-emerald-700 px-6 py-3 text-[15px] font-bold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-emerald-800 hover:shadow-lg active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-emerald-600/25 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .wt-btn-secondary {
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-2 border-[#CFCFD9] bg-white px-5 py-2.5 text-[14.5px] font-bold text-[#141417] transition-all duration-150 hover:-translate-y-0.5 hover:border-[#9E9EB0] hover:bg-[#F5F5FA] hover:shadow-sm active:translate-y-0 active:scale-[0.96] focus:outline-none focus:ring-4 focus:ring-[#DCD3FD]/70 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .wt-btn-danger-soft {
+    @apply inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3.5 py-1.5 text-xs font-extrabold text-red-800 transition-all duration-150 hover:-translate-y-0.5 hover:border-red-300 hover:bg-red-100 active:translate-y-0 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .wt-btn-undo {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-amber-300 bg-amber-50 px-4 py-2 text-sm font-extrabold text-amber-950 transition-all duration-150 hover:-translate-y-0.5 hover:border-amber-400 hover:bg-amber-100 active:translate-y-0 active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .wt-pill-dark {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-[#141417] px-3.5 py-1.5 text-xs font-bold text-white;
+  }
+
+  .wt-pill-lavender {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-[#E8E1FE] px-3.5 py-1 text-xs font-extrabold text-[#38248F];
+  }
+}
+
+/* Explicit user-controlled motion toggle (never silently killed by Windows battery saver) */
+html.wt-reduce-motion .wt-page-enter,
+html.wt-reduce-motion .wt-fade-up,
+html.wt-reduce-motion .wt-stagger-item,
+html.wt-reduce-motion .wt-slide-down,
+html.wt-reduce-motion .wt-pop-spring,
+html.wt-reduce-motion .wt-slot-flip,
+html.wt-reduce-motion .wt-check-bounce,
+html.wt-reduce-motion .wt-ripple-wave,
+html.wt-reduce-motion .wt-sparkle-dot,
+html.wt-reduce-motion .wt-wave-bar,
+html.wt-reduce-motion .wt-liquid-blob,
+html.wt-reduce-motion .wt-float-orb-1,
+html.wt-reduce-motion .wt-float-orb-2,
+html.wt-reduce-motion .wt-float-orb-3,
+html.wt-reduce-motion .wt-float-slow,
+html.wt-reduce-motion .wt-orbit-spin,
+html.wt-reduce-motion .wt-orb-a,
+html.wt-reduce-motion .wt-orb-b,
+html.wt-reduce-motion .wt-nav-active,
+html.wt-reduce-motion .wt-hero-card,
+html.wt-reduce-motion .wt-hero-card::after,
+html.wt-reduce-motion .wt-logo-glint::after,
+html.wt-reduce-motion .wt-logo-rim,
+html.wt-reduce-motion .wt-logo-spark,
+html.wt-reduce-motion .wt-brand-gradient,
+html.wt-reduce-motion .wt-logo-3d-sway,
+html.wt-reduce-motion .wt-showcase-3d,
+html.wt-reduce-motion .wt-ring-spin-cw,
+html.wt-reduce-motion .wt-ring-spin-ccw,
+html.wt-reduce-motion .wt-shadow-breathe,
+html.wt-reduce-motion .wt-3d-cube,
+html.wt-reduce-motion .wt-3d-cube-slow,
+html.wt-reduce-motion .wt-report-3d-float,
+html.wt-reduce-motion .wt-progress-fill::after {
+  animation: none !important;
+}
+
+html.wt-reduce-motion .wt-spotlight-card {
+  transform: none !important;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 23, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 23, 0.36);
+}

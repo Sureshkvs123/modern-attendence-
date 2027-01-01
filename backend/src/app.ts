@@ -31,26 +31,44 @@ export function createApp() {
     })
   );
 
+  const localNetworkOriginRe =
+    /^https?:\/\/(localhost|127\.0\.0\.1|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})(:\d+)?$/;
+
   app.use(
-    cors({
-      origin(origin, callback) {
-        if (!origin) return callback(null, true);
-        if (env.corsOrigins.includes('*') || env.corsOrigins.includes(origin)) {
-          return callback(null, true);
+    cors((req, callback) => {
+      const origin = req.headers.origin;
+      if (!origin) {
+        return callback(null, { origin: true, credentials: true });
+      }
+
+      // Always allow same-origin requests (Vercel preview/prod domains, custom domains, reverse proxies)
+      const forwardedHost =
+        (typeof req.headers['x-forwarded-host'] === 'string'
+          ? req.headers['x-forwarded-host'].split(',')[0]?.trim()
+          : '') ||
+        req.headers.host ||
+        '';
+      let isSameOrigin = false;
+      if (forwardedHost) {
+        try {
+          isSameOrigin = new URL(origin).host.toLowerCase() === forwardedHost.toLowerCase();
+        } catch {
+          isSameOrigin = false;
         }
-        // Allow local & LAN Wi-Fi devices (phones/tablets on the same site Wi-Fi network)
-        if (
-          /^https?:\/\/(localhost|127\.0\.0\.1|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})(:\d+)?$/.test(
-            origin
-          )
-        ) {
-          return callback(null, true);
-        }
-        return callback(new Error(`Origin ${origin} is not allowed by CORS policy.`));
-      },
-      credentials: true,
-      methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization'],
+      }
+
+      const allowed =
+        isSameOrigin ||
+        env.corsOrigins.includes('*') ||
+        env.corsOrigins.includes(origin) ||
+        localNetworkOriginRe.test(origin);
+
+      callback(null, {
+        origin: allowed,
+        credentials: true,
+        methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization'],
+      });
     })
   );
 
@@ -83,6 +101,16 @@ export function createApp() {
       return;
     }
 
+    // On Vercel Serverless Functions, return a short SSE handshake cleanly instead of holding
+    // an open infinite stream that would hit serverless invocation timeouts.
+    if (env.isVercel) {
+      res.setHeader('Content-Type', 'text/event-stream');
+      res.setHeader('Cache-Control', 'no-cache, no-transform');
+      res.write(`retry: 15000\ndata: ${JSON.stringify({ type: 'connected', mode: 'serverless', timestamp: new Date().toISOString() })}\n\n`);
+      res.end();
+      return;
+    }
+
     registerSseClient(res);
   });
 
@@ -90,9 +118,9 @@ export function createApp() {
   app.use('/api/admin', adminRouter);
   app.use('/api/head', headRouter);
 
-  // In production, if the built frontend bundle exists, serve it cleanly as an SPA
-  // regardless of whether the server was launched from repo root or backend/.
-  if (env.isProduction) {
+  // In production (non-Vercel dedicated servers), serve the built frontend SPA directly.
+  // On Vercel, static assets in frontend/dist are served by Vercel's Edge CDN via vercel.json.
+  if (env.isProduction && !env.isVercel) {
     const currentDir = path.dirname(fileURLToPath(import.meta.url));
     const candidateDirs = [
       path.resolve(currentDir, '../../frontend/dist'),

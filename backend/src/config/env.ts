@@ -1,3 +1,4 @@
+import os from 'node:os';
 import path from 'node:path';
 import dotenv from 'dotenv';
 import { z } from 'zod';
@@ -9,7 +10,7 @@ const rawEnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
   APP_TIMEZONE: z.string().min(1).default('Asia/Kolkata'),
-  DATABASE_PATH: z.string().min(1).default('./data/worktrack.db'),
+  DATABASE_PATH: z.string().optional(),
   AUTH_REQUIRED: z.string().optional(),
   JWT_SECRET: z.string().optional().default(''),
   JWT_EXPIRES_HOURS: z.coerce.number().min(1).max(720).default(168),
@@ -20,6 +21,7 @@ const rawEnvSchema = z.object({
 
 const parsed = rawEnvSchema.parse(process.env);
 const isProduction = parsed.NODE_ENV === 'production';
+const isVercel = Boolean(process.env.VERCEL);
 
 // Opens automatically without password locally; enable AUTH_REQUIRED=true (or NODE_ENV=production) when deploying
 const authRequired =
@@ -36,21 +38,39 @@ function resolveConfiguredJwtSecret(): string | null {
   return null;
 }
 
+const rawDbPath =
+  parsed.DATABASE_PATH?.trim() ||
+  (isVercel ? path.join(os.tmpdir(), 'worktrack.db') : './data/worktrack.db');
+
 const resolvedDbPath =
-  parsed.DATABASE_PATH === ':memory:'
+  rawDbPath === ':memory:'
     ? ':memory:'
-    : path.isAbsolute(parsed.DATABASE_PATH)
-      ? parsed.DATABASE_PATH
-      : path.resolve(process.cwd(), parsed.DATABASE_PATH);
+    : path.isAbsolute(rawDbPath)
+      ? rawDbPath
+      : path.resolve(process.cwd(), rawDbPath);
+
+const vercelOrigins = [
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+]
+  .filter((u): u is string => Boolean(u && u.trim()))
+  .map((u) => (u.startsWith('http') ? u.trim() : `https://${u.trim()}`));
 
 export const env = {
   port: parsed.PORT,
   nodeEnv: parsed.NODE_ENV,
   isProduction,
+  isVercel,
   authRequired,
-  corsOrigins: parsed.CORS_ORIGIN.split(',')
-    .map((o) => o.trim())
-    .filter(Boolean),
+  corsOrigins: Array.from(
+    new Set([
+      ...parsed.CORS_ORIGIN.split(',')
+        .map((o) => o.trim())
+        .filter(Boolean),
+      ...vercelOrigins,
+    ])
+  ),
   appTimezone: parsed.APP_TIMEZONE,
   databasePath: resolvedDbPath,
   jwtSecret: resolveConfiguredJwtSecret(),
